@@ -144,3 +144,23 @@ def test_rule_5_chain_is_ordered_afterwards(store, fx, run):
     run(at=D4, object="3.11", valid_from=D2)
     chain = store.facts("server-a", "python_version")
     assert [(f.object, f.valid_to) for f in chain] == [("3.10", D2), ("3.11", D3), ("3.12", None)]
+
+
+def test_rule_6_low_trust_conflict_disputed(store, fx, run):
+    c = fx.add_fact(object="3.12", confidence=0.9)
+    other = fx.add_fact(subject="db", predicate="postgres_version")
+    d, *_ = run(trust=0.4, at=D2, object="3.10", depends_on=other.id, kind=SourceKind.rumor)
+    n = store.get_fact(d.new_fact)
+    assert (d.decision, d.rule) == (DecisionLabel.REJECT, 6)
+    assert d.reason == "lower-trust conflict with corroborated current fact"
+    assert n.status == Status.disputed and d.affected == [c.id]
+    assert store.out_ids(n.id, EdgeType.CONTRADICTS) == [c.id]
+    assert store.out_ids(n.id, EdgeType.DEPENDS_ON) == []  # never for rule 6
+    after = store.get_fact(c.id)
+    assert (after.status, after.confidence, after.valid_to) == (Status.current, 0.9, None)
+
+
+def test_rule_6_dispute_does_not_enter_history_or_as_of(store, fx, run):
+    fx.add_fact(object="3.12", confidence=0.9)
+    run(trust=0.4, at=D2, object="3.10")
+    assert [f.object for f in store.facts("server-a", "python_version", status={Status.current})] == ["3.12"]

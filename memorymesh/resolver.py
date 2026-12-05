@@ -79,4 +79,10 @@ def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = No
         return decide(DecisionLabel.COEXIST, 5, "history backfill",
                       [f.id for f in changed if f.id != n.id])
 
+    if round(t, 2) < round(C.confidence - DISPUTE_MARGIN, 2):
+        keep(Status.disputed)
+        store.add_edge(n.id, C.id, EdgeType.CONTRADICTS)
+        return decide(DecisionLabel.REJECT, 6,
+                      "lower-trust conflict with corroborated current fact", [C.id])
+
     raise NotImplementedError
