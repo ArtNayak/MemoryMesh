@@ -70,3 +70,45 @@ def test_time_bound_checks_reference_the_end_date(bench):
 def test_check_kinds_are_known(bench):
     kinds = {k["kind"] for c in bench["cases"] for k in c["checks"]}
     assert kinds == {"current", "as_of", "needs_review", "decision", "confidence"}
+
+
+# --- runner
+from bench import run_benchmark  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def results(tmp_path_factory):
+    path = tmp_path_factory.mktemp("b") / "benchmark.json"
+    build_benchmark.write(build_benchmark.build(), path)
+    return run_benchmark.run(path, out_path=None)
+
+
+def test_memorymesh_is_perfect_and_baselines_strictly_lower(results):
+    s = results["systems"]
+    assert s["MemoryMesh"]["overall"] == 1.0 and s["MemoryMesh"]["decision_accuracy"] == 1.0
+    assert s["MemoryMesh"]["failures"] == []
+    assert s["NaiveAppend"]["overall"] < 1.0 and s["LastWriteWins"]["overall"] < 1.0
+    assert run_benchmark.passed(results)
+
+
+def test_results_schema(results):
+    assert {"seed", "today", "n_cases", "systems"} <= set(results) and results["n_cases"] == 55
+    for name, r in results["systems"].items():
+        assert {"overall", "passed", "total", "current_accuracy", "as_of_accuracy",
+                "dependency_recall", "by_category"} <= set(r), name
+        assert list(r["by_category"]) == CATEGORIES
+        assert all({"passed", "total", "accuracy"} == set(v) for v in r["by_category"].values())
+
+
+def test_lww_fails_its_known_weak_categories(results):
+    by = results["systems"]["LastWriteWins"]["by_category"]
+    for cat in ("late_backfill", "context_split", "time_bound", "dependency"):
+        assert by[cat]["accuracy"] < 1.0, cat
+
+
+def test_committed_files_match_a_fresh_build():
+    root = Path(build_benchmark.__file__).parent
+    fresh = json.dumps(build_benchmark.build(), indent=2, sort_keys=True) + "\n"
+    assert (root / "benchmark.json").read_text("utf-8") == fresh
+    saved = json.loads((root.parent / "bench" / "results.json").read_text("utf-8"))
+    assert saved == run_benchmark.run(out_path=None)
