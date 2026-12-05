@@ -139,12 +139,13 @@ How to read these numbers honestly:
 
 | Note | Prompt tokens | Completion tokens | Latency, median of 5 |
 |---|---|---|---|
-| e04 "Upgraded server-a to Python 3.12" | 253 | 53 | 2.9 s |
-| e06 "Backfill: server-a moved to 3.11 on 2023-06-05" | 266 | 57 | 4.5 s |
-| "server-a moved to Ubuntu 24.04 today" | 253 | 53 | 3.1 s |
+| e04 "Upgraded server-a to Python 3.12" | 253 | 53 | 0.83 s |
+| e06 "Backfill: server-a moved to 3.11 on 2023-06-05" | 265 | 57 | 0.87 s |
+| "server-a moved to Ubuntu 24.04 today" | 253 | 53 | 0.80 s |
 
-Without the LLM, ingesting an event and answering a question takes about 1.6 ms. Latency on a laptop varies a lot (single warm calls
-measured 0.85–4.9 s); the figures above are the medians from `logs/llm_usage.jsonl`. Hardware: Intel i5-13450HX, 23.7 GB RAM,
+Without the LLM, ingesting an event and answering a question takes about 1.6 ms; with it, ingest (extraction) takes 0.85 s and
+answer plus optional phrasing 0.94 s (`python -m scripts.run_demo --time`). Medians of 5 warm runs with the model loaded and other
+applications closed; the first call after the model loads takes several seconds longer. Hardware: Intel i5-13450HX, 23.7 GB RAM,
 NVIDIA RTX 4050 Laptop GPU. The 3B model needs about 1.9 GB.
 
 ## Limitations
