@@ -16,6 +16,9 @@ from memorymesh.predicates import PREDICATES, check_predicate, normalize_object
 
 _SYSTEM = f"""Extract infrastructure facts from the note. Use only these predicates:
 {", ".join(PREDICATES)}. Use entity names exactly as written.
+subject is the server or service the note is about, predicate is exactly one name from the list.
+python_version is a Python runtime version, postgres_version a PostgreSQL version, os an operating system.
+Example: "server-b moved to Ubuntu 22.04" gives subject server-b, predicate os, object Ubuntu 22.04.
 If the note gives a date the fact became true, put it in valid_from (YYYY-MM-DD),
 else use the note date. If it says "until <date>", put that in valid_to.
 If the note says one fact needs another fact to stay true, set depends_on_hint to {{subject, predicate}} of the fact it needs, else null.

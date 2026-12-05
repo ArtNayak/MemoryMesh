@@ -124,3 +124,22 @@ def test_phrase_error_maps(tmp_path):
     card = AnswerCard(found=False, intent="CURRENT", as_of=NOTE)
     with pytest.raises(ExtractionError):
         make(tmp_path, ConnectionError("x")).phrase(card)
+
+
+@pytest.fixture(scope="module")
+def real(tmp_path_factory):
+    return Extractor(usage_log=tmp_path_factory.mktemp("llm") / "llm_usage.jsonl")
+
+
+@pytest.mark.llm
+@pytest.mark.parametrize("event_id, text, day, kind, want", [
+    ("e04", "Upgraded server-a to Python 3.12", date(2023, 11, 15), "changelog",
+     ("server-a", "python_version", "3.12", date(2023, 11, 15))),
+    ("e06", "Backfill: server-a moved to 3.11 on 2023-06-05", date(2023, 11, 20), "changelog",
+     ("server-a", "python_version", "3.11", date(2023, 6, 5))),
+    ("ubuntu", "server-a moved to Ubuntu 24.04 today", date(2024, 1, 15), "chat",
+     ("server-a", "os", "ubuntu-24.04", date(2024, 1, 15))),
+])
+def test_real_model_extracts_note(real, event_id, text, day, kind, want):
+    facts, _ = real.extract(text, day, kind, event_id)
+    assert want in [(f.subject, f.predicate, f.object, f.valid_from) for f in facts]
