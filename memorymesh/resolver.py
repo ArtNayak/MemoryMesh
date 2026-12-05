@@ -54,4 +54,17 @@ def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = No
         return decide(DecisionLabel.REJECT, 2, "duplicate; corroborated by new source",
                       [C.id], new=False)
 
+    if multi:
+        keep(Status.current)
+        dep()
+        return decide(DecisionLabel.COEXIST, 3, "multi-valued predicate")
+
+    if C is None:
+        elsewhere = any(f.context != n.context for f in
+                        store.facts(n.subject, n.predicate, None, {Status.current, Status.historical}))
+        keep(Status.current)
+        dep()
+        return (decide(DecisionLabel.COEXIST, 4, "new context") if elsewhere
+                else decide(DecisionLabel.ADD, 4, "first fact"))
+
     raise NotImplementedError

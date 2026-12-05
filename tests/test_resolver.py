@@ -63,3 +63,52 @@ def test_rule_2_multi_valued_duplicate(store, fx, run):
     d, *_ = run(predicate="uses_library", object="NumPy")
     assert (d.rule, d.affected) == (2, [c2.id])
     assert store.get_fact(c2.id).confidence == 0.9
+
+
+def test_rule_3_multi_valued_coexists(store, fx, run):
+    fx.add_fact(predicate="uses_library", object="numpy")
+    d, *_ = run(predicate="uses_library", object="pandas")
+    assert (d.decision, d.rule, d.reason) == (DecisionLabel.COEXIST, 3, "multi-valued predicate")
+    assert store.get_fact(d.new_fact).status == Status.current
+    assert len(store.facts("server-a", "uses_library")) == 2
+
+
+def test_rule_3_links_dependency(store, fx, run):
+    other = fx.add_fact(subject="db", predicate="postgres_version")
+    d, *_ = run(predicate="uses_library", object="numpy", depends_on=other.id)
+    assert store.out_ids(d.new_fact, EdgeType.DEPENDS_ON) == [other.id]
+
+
+def test_rule_4_first_fact_add(store, fx, run):
+    other = fx.add_fact(subject="db", predicate="postgres_version")
+    d, n, _ = run(trust=1.0, object="3.10", depends_on=other.id)
+    f = store.get_fact(d.new_fact)
+    assert (d.decision, d.rule, d.reason) == (DecisionLabel.ADD, 4, "first fact")
+    assert f.status == Status.current and f.confidence == 0.99 and f.id == "f_0002"
+    assert store.out_ids(f.id, EdgeType.DEPENDS_ON) == [other.id]
+
+
+def test_rule_4_trust_floor_is_inclusive(run):
+    d, *_ = run(trust=0.3)
+    assert (d.rule, d.decision) == (4, DecisionLabel.ADD)
+
+
+def test_rule_4_new_context_coexist(store, fx, run):
+    fx.add_fact(object="3.10")  # prod
+    d, *_ = run(object="3.11", context="staging")
+    assert (d.decision, d.rule, d.reason) == (DecisionLabel.COEXIST, 4, "new context")
+    assert store.get_fact("f_0001").status == Status.current  # prod untouched
+
+
+def test_rule_4_expired_fact_is_history_not_duplicate(store, fx, run):
+    old = fx.add_fact(predicate="deploy_status", object="frozen", valid_to=D2)  # still "current"
+    d, *_ = run(at=D3, predicate="deploy_status", object="frozen")
+    assert (d.rule, d.decision) == (4, DecisionLabel.ADD)
+    assert store.get_fact(old.id).status == Status.current  # never closed or flagged
+
+
+def test_multiple_expired_current_facts_coexist(store, fx, run):
+    fx.add_fact(predicate="deploy_status", object="frozen", valid_to=D2)
+    fx.add_fact(predicate="deploy_status", object="frozen", valid_from=D2, valid_to=D3)
+    d, *_ = run(at=D4, predicate="deploy_status", object="frozen")
+    assert d.rule == 4
