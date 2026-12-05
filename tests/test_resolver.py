@@ -243,3 +243,53 @@ def test_decision_log_fields(store, fx, run):
     fx.add_fact(object="3.10", confidence=0.9)
     d, *_ = run(at=D2, object="3.12")
     assert d.at == D2 and d.event_id == "e1"
+
+
+def test_demo_first_ten_events_reproduce_m13_table(store, fx):
+    """Replay e01–e10 straight through resolve (hand-built sources) and check M13."""
+    store.add_entity(Entity(id="deploy-script", name="deploy-script"))
+    K, T, C, R, Dc = (SourceKind.changelog, SourceKind.ticket, SourceKind.chat,
+                      SourceKind.rumor, SourceKind.doc)
+    d = date
+    # (event, date, kind, subject, predicate, object, extra fields, depends_on)
+    events = [
+        ("e01", d(2023, 1, 10), K, "server-a", "python_version", "3.10", {}, None),
+        ("e02", d(2023, 1, 12), T, "deploy-script", "requires_python", "3.10", {}, "f_0001"),
+        ("e03", d(2023, 3, 1), C, "server-a", "owner", "Priya", {}, None),
+        ("e04", d(2023, 11, 15), K, "server-a", "python_version", "3.12", {}, None),
+        ("e05", d(2023, 11, 16), R, "server-a", "python_version", "3.10", {}, None),
+        ("e06", d(2023, 11, 20), K, "server-a", "python_version", "3.11",
+         {"valid_from": d(2023, 6, 5)}, None),
+        ("e07", d(2023, 11, 22), T, "server-a", "python_version", "3.12", {}, None),
+        ("e08", d(2023, 12, 1), C, "server-a", "deploy_status", "frozen",
+         {"valid_to": d(2023, 12, 20)}, None),
+        ("e09", d(2023, 12, 8), K, "server-a", "python_version", "3.12.1", {}, None),
+        ("e10", d(2023, 12, 10), Dc, "server-a", "python_version", "3.11", {"context": "staging"}, None),
+    ]
+    got = {}
+    for eid, day, kind, subj, pred, obj, extra, dep in events:
+        src = fx.add_source(kind=kind, trust={K: .9, T: .8, C: .6, R: .4, Dc: .7}[kind],
+                            timestamp=day, event_id=eid)
+        n = fx.fact(subject=subj, predicate=pred, object=obj, **{"valid_from": day, **extra})
+        got[eid] = resolve(store, n, src, dep)
+
+    table = {e: (x.decision.value, x.rule, x.new_fact, x.affected, x.flagged) for e, x in got.items()}
+    assert table == {
+        "e01": ("ADD", 4, "f_0001", [], []),
+        "e02": ("ADD", 4, "f_0002", [], []),
+        "e03": ("ADD", 4, "f_0003", [], []),
+        "e04": ("REPLACE", 8, "f_0004", ["f_0001"], ["f_0002"]),
+        "e05": ("REJECT", 6, "f_0005", ["f_0004"], []),
+        "e06": ("COEXIST", 5, "f_0006", ["f_0001"], []),
+        "e07": ("REJECT", 2, None, ["f_0004"], []),
+        "e08": ("ADD", 4, "f_0007", [], []),
+        "e09": ("MODIFY", 7, "f_0008", ["f_0004"], []),
+        "e10": ("COEXIST", 4, "f_0009", [], []),
+    }
+    f = {i: store.get_fact(i) for i in (f"f_000{k}" for k in range(1, 10))}
+    assert (f["f_0001"].status, f["f_0001"].valid_to) == (Status.historical, date(2023, 6, 5))
+    assert (f["f_0006"].status, f["f_0006"].valid_to) == (Status.historical, date(2023, 11, 15))
+    assert (f["f_0004"].status, f["f_0004"].valid_to) == (Status.historical, date(2023, 12, 8))
+    assert f["f_0008"].status == Status.current and f["f_0005"].status == Status.disputed
+    assert (f["f_0002"].status, f["f_0002"].confidence) == (Status.needs_review, 0.4)
+    assert f["f_0004"].confidence == 0.99
