@@ -1,0 +1,185 @@
+[
+  {
+    "date": "2023-01-10",
+    "facts": [
+      {
+        "aliases": [
+          "srv-a",
+          "server A"
+        ],
+        "object": "3.10",
+        "predicate": "python_version",
+        "subject": "server-a",
+        "subject_kind": "server"
+      }
+    ],
+    "id": "e01",
+    "source": {
+      "author": "ops-bot",
+      "kind": "changelog",
+      "trust": null
+    },
+    "text": "server-a runs Python 3.10 in prod"
+  },
+  {
+    "date": "2023-01-12",
+    "facts": [
+      {
+        "depends_on": {
+          "predicate": "python_version",
+          "subject": "server-a"
+        },
+        "object": "3.10",
+        "predicate": "requires_python",
+        "subject": "deploy-script",
+        "subject_kind": "script"
+      }
+    ],
+    "id": "e02",
+    "source": {
+      "author": "dana",
+      "kind": "ticket",
+      "trust": null
+    },
+    "text": "deploy-script requires Python 3.10"
+  },
+  {
+    "date": "2023-03-01",
+    "facts": [
+      {
+        "object": "Priya",
+        "predicate": "owner",
+        "subject": "server-a"
+      }
+    ],
+    "id": "e03",
+    "source": {
+      "author": "sam",
+      "kind": "chat",
+      "trust": null
+    },
+    "text": "Priya owns server-a"
+  },
+  {
+    "date": "2023-11-15",
+    "facts": [
+      {
+        "object": "3.12",
+        "predicate": "python_version",
+        "subject": "server-a"
+      }
+    ],
+    "id": "e04",
+    "source": {
+      "author": "ops-bot",
+      "kind": "changelog",
+      "trust": null
+    },
+    "text": "Upgraded server-a to Python 3.12"
+  },
+  {
+    "date": "2023-11-16",
+    "facts": [
+      {
+        "object": "3.10",
+        "predicate": "python_version",
+        "subject": "server-a"
+      }
+    ],
+    "id": "e05",
+    "source": {
+      "author": "anon",
+      "kind": "rumor",
+      "trust": null
+    },
+    "text": "I think server-a is still on 3.10"
+  },
+  {
+    "date": "2023-11-20",
+    "facts": [
+      {
+        "object": "3.11",
+        "predicate": "python_version",
+        "subject": "server-a",
+        "valid_from": "2023-06-05"
+      }
+    ],
+    "id": "e06",
+    "source": {
+      "author": "ops-bot",
+      "kind": "changelog",
+      "trust": null
+    },
+    "text": "Backfill: server-a moved to 3.11 on 2023-06-05"
+  },
+  {
+    "date": "2023-11-22",
+    "facts": [
+      {
+        "object": "3.12",
+        "predicate": "python_version",
+        "subject": "server-a"
+      }
+    ],
+    "id": "e07",
+    "source": {
+      "author": "dana",
+      "kind": "ticket",
+      "trust": null
+    },
+    "text": "server-a is on Python 3.12"
+  },
+  {
+    "date": "2023-12-01",
+    "facts": [
+      {
+        "object": "frozen",
+        "predicate": "deploy_status",
+        "subject": "server-a",
+        "valid_to": "2023-12-20"
+      }
+    ],
+    "id": "e08",
+    "source": {
+      "author": "sam",
+      "kind": "chat",
+      "trust": null
+    },
+    "text": "Deploy freeze on server-a until 2023-12-20"
+  },
+  {
+    "date": "2023-12-08",
+    "facts": [
+      {
+        "object": "3.12.1",
+        "predicate": "python_version",
+        "subject": "server-a"
+      }
+    ],
+    "id": "e09",
+    "source": {
+      "author": "ops-bot",
+      "kind": "changelog",
+      "trust": null
+    },
+    "text": "server-a patched to Python 3.12.1"
+  },
+  {
+    "date": "2023-12-10",
+    "facts": [
+      {
+        "context": "staging",
+        "object": "3.11",
+        "predicate": "python_version",
+        "subject": "server-a"
+      }
+    ],
+    "id": "e10",
+    "source": {
+      "author": "priya",
+      "kind": "doc",
+      "trust": null
+    },
+    "text": "Staging copy of server-a runs Python 3.11"
+  }
+]
