@@ -68,9 +68,9 @@ def test_html_in_a_fact_cannot_break_the_graph(start):
     at.session_state.g_day = date(2024, 1, 20)
     at.run()
     page = at.get("iframe")[0].proto.srcdoc
-    # pyvis json-escapes "&" as \u0026, so the browser decodes the tooltip to the entity text, never to a tag
+    # "<" becomes a full-width look-alike; pyvis json-escapes ">" and "&", so no tag or </script> reaches the page
     assert "a</script>" not in page and "<img src=x>" not in page and "<b>x</b>" not in page
-    assert r"\u0026lt;b\u0026gt;x" in page
+    assert r"doc/＜b>x＜/b>&" in page
 
 
 def test_ollama_off_disables_text_ingest_but_not_the_rest(start):

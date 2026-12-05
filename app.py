@@ -1,7 +1,6 @@
 """streamlit run app.py — MemoryMesh demo UI. Renders MemoryMesh; holds no business logic (M14)."""
 from __future__ import annotations
 
-import html
 import json
 import os
 import re
@@ -152,7 +151,7 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
             status = "current"  # as of d this was the live fact, whatever happened to it later
         srcs = "; ".join(f"{x.kind.value}/{x.author} {x.timestamp} trust {x.trust}" for x in store.sources_of(f.id))
         net.add_node(f.id, label=label(f"{f.predicate}={f.object}"), shape="box", color=STATUS_COLOUR[status],
-                     font={"color": "white", "size": 22}, title=html.escape(f"{f.valid_from} -> {f.valid_to or 'open'} | "
+                     font={"color": "white", "size": 22}, title=label(f"{f.valid_from} to {f.valid_to or 'open'} | "
                      f"{status} | confidence {f.confidence:.2f} | {srcs}"))
         drawn[f.id] = f.subject
 
