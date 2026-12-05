@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 
 from memorymesh.models import Status
-from memorymesh.temporal import as_of, as_of_all, effective_status, history, valid_at
+from memorymesh.temporal import as_of, as_of_all, effective_status, history, rechain, valid_at
 
 D1, D2, D3 = date(2026, 1, 1), date(2026, 2, 1), date(2026, 3, 1)
 
@@ -65,3 +65,30 @@ def test_history_excludes_rejected_includes_disputed_sorted(store, fx):
     disp = fx.add_fact(object="3.10", valid_from=D2, status=Status.disputed)
     fx.add_fact(object="2.7", valid_from=D1, status=Status.rejected)
     assert [f.id for f in history(store, "server-a", "python_version")] == [early.id, disp.id, late.id]
+
+
+def test_rechain_out_of_order_backfill(fx):
+    # demo e06: an older fact arrives after a newer open-ended one
+    new = fx.fact(id="f_2", object="3.11", valid_from=D3)
+    old = fx.fact(id="f_1", object="3.9", valid_from=D1)  # open-ended, overlaps
+    assert rechain([new, old]) == [old]
+    assert old.valid_to == D3 and new.valid_to is None
+
+
+def test_rechain_idempotent(fx):
+    a = fx.fact(id="f_1", valid_from=D1)
+    b = fx.fact(id="f_2", valid_from=D2)
+    assert rechain([a, b]) == [a]
+    assert rechain([a, b]) == []
+
+
+def test_rechain_keeps_earlier_explicit_valid_to(fx):
+    a = fx.fact(id="f_1", valid_from=D1, valid_to=D2)
+    b = fx.fact(id="f_2", valid_from=D3)
+    assert rechain([a, b]) == []
+    assert a.valid_to == D2
+
+
+def test_rechain_empty_and_single(fx):
+    assert rechain([]) == []
+    assert rechain([fx.fact(id="f_1")]) == []

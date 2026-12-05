@@ -28,3 +28,14 @@ def as_of(store, subject, predicate, d, context="prod") -> Fact | None:
 def history(store, subject, predicate, context="prod") -> list[Fact]:
     return store.facts(subject, predicate, context,
                        status={s for s in Status if s != Status.rejected})
+
+
+def rechain(group: list[Fact]) -> list[Fact]:
+    group = sorted(group, key=lambda f: (f.valid_from, f.id))
+    changed = []
+    for f, nxt in zip(group, group[1:]):
+        new_to = nxt.valid_from if f.valid_to is None else min(f.valid_to, nxt.valid_from)
+        if new_to != f.valid_to:
+            f.valid_to = new_to
+            changed.append(f)
+    return changed
