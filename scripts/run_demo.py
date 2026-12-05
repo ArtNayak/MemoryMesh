@@ -2,11 +2,15 @@
 from __future__ import annotations
 
 import json
+import statistics
 import sys
+import tempfile
+import time
 from datetime import date
 from pathlib import Path
 
 from memorymesh.baselines import LastWriteWins
+from memorymesh.extractor import Extractor
 from memorymesh.memory import MemoryMesh
 
 ROOT = Path(__file__).parent.parent
@@ -58,5 +62,35 @@ def main(data_dir: Path = ROOT / "data" / "runtime" / "demo") -> int:
     return 0 if all(checks.values()) else 1
 
 
+def timing(extractor: Extractor | None = None, runs: int = 5) -> dict[str, float]:
+    """Median seconds to ingest e04 (text-only through the LLM when given) and answer Q1 (+ phrase)."""
+    events = json.loads((ROOT / "data" / "demo_events.json").read_text("utf-8"))
+    ingest, ask = [], []
+    for _ in range(runs):
+        with tempfile.TemporaryDirectory() as tmp:
+            mm = MemoryMesh(Path(tmp), extractor)
+            for e in events[:3]:
+                mm.ingest(e)
+            e04 = {k: v for k, v in events[3].items() if not (extractor and k == "facts")}
+            t0 = time.perf_counter()
+            mm.ingest(e04)
+            t1 = time.perf_counter()
+            card = mm.ask("What Python is server-a on?", today=TODAY)
+            if extractor:
+                extractor.phrase(card)
+            ingest.append(t1 - t0)
+            ask.append(time.perf_counter() - t1)
+    return {"ingest_s": statistics.median(ingest), "ask_s": statistics.median(ask)}
+
+
+def main_time() -> int:
+    print(f"without LLM: {timing()}")
+    try:
+        print(f"with LLM:    {timing(Extractor())}")
+    except Exception as e:  # ExtractionError when Ollama is down
+        print(f"with LLM:    unavailable ({e})")
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main_time() if "--time" in sys.argv else main())

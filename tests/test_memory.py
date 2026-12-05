@@ -211,3 +211,19 @@ def test_text_only_events_through_extractor_carry_warnings_and_hint_selector(tmp
     assert mm.store.out_ids(dep.id, EdgeType.DEPENDS_ON) == ["f_0001"]  # hint resolved to the current fact
     mm.ingest(event("e3", day="2024-02-01", facts=[fact(object="3.12", valid_from="2024-02-01")]))
     assert mm.needs_review("deploy-script", "requires_python")
+
+
+def test_demo_timing_reports_medians_with_and_without_llm(tmp_path):
+    import json as _json
+    from memorymesh.extractor import Extractor
+    from scripts.run_demo import timing
+
+    def chat(**kw):
+        item = dict(subject="server-a", predicate="python_version", object="3.12")
+        return {"message": {"content": _json.dumps({"facts": [item]})}}
+
+    plain = timing(runs=3)
+    llm = timing(Extractor(model="m", chat=chat, usage_log=tmp_path / "u.jsonl"), runs=3)
+    for t in (plain, llm):
+        assert set(t) == {"ingest_s", "ask_s"} and all(v >= 0 for v in t.values())
+    assert len((tmp_path / "u.jsonl").read_text().splitlines()) == 6  # 3 extracts + 3 phrases
