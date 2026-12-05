@@ -36,4 +36,22 @@ def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = No
         keep(Status.rejected)
         return decide(DecisionLabel.REJECT, 1, "below trust floor")
 
+    multi = is_multi(n.predicate)
+    G = store.facts(n.subject, n.predicate, n.context, {Status.current, Status.historical})
+    live = [f for f in G if f.status == Status.current and _active(f, n.valid_from)]
+    if multi:
+        C = next((f for f in live if f.object.casefold() == n.object.casefold()), None)
+    elif len(live) > 1:
+        raise RuntimeError(f"{len(live)} active current facts for {n.subject} {n.predicate}")
+    else:
+        C = live[0] if live else None
+
+    if C and C.object.casefold() == n.object.casefold():
+        if src.id not in store.out_ids(C.id, EdgeType.FROM_SOURCE):
+            store.add_edge(C.id, src.id, EdgeType.FROM_SOURCE)
+        C.confidence = min(C.confidence + CORROBORATION_BONUS, CONFIDENCE_CAP)
+        store.save_fact(C)
+        return decide(DecisionLabel.REJECT, 2, "duplicate; corroborated by new source",
+                      [C.id], new=False)
+
     raise NotImplementedError

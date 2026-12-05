@@ -39,3 +39,27 @@ def test_rule_1_never_links_dependency(store, fx, run):
     other = fx.add_fact(subject="app")
     d, *_ = run(trust=0.1, depends_on=other.id)
     assert store.out_ids(d.new_fact, EdgeType.DEPENDS_ON) == []
+
+
+def test_rule_2_duplicate_corroborates(store, fx, run):
+    c = fx.add_fact(object="3.11", confidence=0.8)
+    d, _, src2 = run(trust=0.7, at=D2, object="3.11")
+    c = store.get_fact(c.id)
+    assert (d.decision, d.rule, d.new_fact, d.affected) == (DecisionLabel.REJECT, 2, None, [c.id])
+    assert d.reason == "duplicate; corroborated by new source"
+    assert c.confidence == 0.9 and src2.id in store.out_ids(c.id, EdgeType.FROM_SOURCE)
+    assert len(store.facts("server-a", "python_version")) == 1  # nothing stored
+
+
+def test_rule_2_case_insensitive_and_confidence_cap(store, fx, run):
+    c = fx.add_fact(object="Priya", predicate="owner", confidence=0.95)
+    d, *_ = run(trust=0.9, at=D2, object="priya", predicate="owner")
+    assert d.rule == 2 and store.get_fact(c.id).confidence == 0.99
+
+
+def test_rule_2_multi_valued_duplicate(store, fx, run):
+    c = fx.add_fact(predicate="listens_on", object="80", confidence=0.8)
+    c2 = fx.add_fact(predicate="uses_library", object="numpy", confidence=0.8)
+    d, *_ = run(predicate="uses_library", object="NumPy")
+    assert (d.rule, d.affected) == (2, [c2.id])
+    assert store.get_fact(c2.id).confidence == 0.9
