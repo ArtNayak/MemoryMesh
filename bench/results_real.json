@@ -1,0 +1,69 @@
+{
+  "n_cases": 48,
+  "seed": 42,
+  "systems": {
+    "LastWriteWins": {
+      "as_of_accuracy": 0.1786,
+      "by_category": {
+        "postgresql_real": {
+          "accuracy": 0.2741,
+          "passed": 74,
+          "total": 270
+        },
+        "python_real": {
+          "accuracy": 0.2716,
+          "passed": 44,
+          "total": 162
+        }
+      },
+      "current_accuracy": 0.6042,
+      "dependency_recall": null,
+      "overall": 0.2731,
+      "passed": 118,
+      "total": 432
+    },
+    "MemoryMesh": {
+      "as_of_accuracy": 1.0,
+      "by_category": {
+        "postgresql_real": {
+          "accuracy": 1.0,
+          "passed": 270,
+          "total": 270
+        },
+        "python_real": {
+          "accuracy": 1.0,
+          "passed": 162,
+          "total": 162
+        }
+      },
+      "current_accuracy": 1.0,
+      "decision_accuracy": null,
+      "dependency_recall": null,
+      "failures": [],
+      "overall": 1.0,
+      "passed": 432,
+      "total": 432
+    },
+    "NaiveAppend": {
+      "as_of_accuracy": 0.2262,
+      "by_category": {
+        "postgresql_real": {
+          "accuracy": 0.1963,
+          "passed": 53,
+          "total": 270
+        },
+        "python_real": {
+          "accuracy": 0.2284,
+          "passed": 37,
+          "total": 162
+        }
+      },
+      "current_accuracy": 0.1458,
+      "dependency_recall": null,
+      "overall": 0.2083,
+      "passed": 90,
+      "total": 432
+    }
+  },
+  "today": "2026-12-06"
+}

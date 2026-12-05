@@ -112,3 +112,51 @@ def test_committed_files_match_a_fresh_build():
     assert (root / "benchmark.json").read_text("utf-8") == fresh
     saved = json.loads((root.parent / "bench" / "results.json").read_text("utf-8"))
     assert saved == run_benchmark.run(out_path=None)
+
+
+# --- real-data set (ADR-0023)
+@pytest.fixture(scope="module")
+def real():
+    return build_benchmark.build_real()
+
+
+def test_real_set_has_hundreds_of_real_events_and_is_deterministic(real):
+    events = [e for c in real["cases"] for e in c["events"]]
+    assert len(real["cases"]) > 40 and len(events) > 800
+    assert {c["category"] for c in real["cases"]} == {"python_real", "postgresql_real"}
+    assert real == build_benchmark.build_real()
+
+
+def test_real_ground_truth_comes_from_the_data(real):
+    raw = json.loads((RAW / "python.json").read_text("utf-8"))
+    case = next(c for c in real["cases"] if c["id"] == "python-3.12")
+    patches = {e["facts"][0]["object"]: e["date"] for e in case["events"] if e["facts"][0]["predicate"] == "latest_patch"}
+    assert patches["3.12.1"] == raw["versions"]["3.12.1"]["date"] == "2023-12-07"
+    cur = next(k for k in case["checks"] if k["kind"] == "current" and k["predicate"] == "latest_patch")
+    assert cur["expected"] == max(patches, key=lambda v: (patches[v], tuple(map(int, v.split(".")))))
+    end = raw["releases"]["3.12"]["eol"]
+    sup = {k["date"]: k["expected"] for k in case["checks"] if k["predicate"] == "support_status" and k["kind"] == "as_of"}
+    assert sup[end] is None and "supported" in sup.values()
+
+
+@pytest.fixture(scope="module")
+def real_results(tmp_path_factory):
+    path = tmp_path_factory.mktemp("r") / "benchmark_real.json"
+    build_benchmark.write(build_benchmark.build_real(), path)
+    return run_benchmark.run(path, out_path=None)
+
+
+def test_real_memorymesh_perfect_baselines_lower(real_results):
+    s = real_results["systems"]
+    assert s["MemoryMesh"]["overall"] == 1.0 and s["MemoryMesh"]["failures"] == []
+    assert s["NaiveAppend"]["overall"] < 0.5 and s["LastWriteWins"]["overall"] < 0.5
+    assert s["LastWriteWins"]["as_of_accuracy"] < 1.0
+    assert run_benchmark.passed(real_results)
+
+
+def test_real_committed_files_match_a_fresh_build():
+    root = Path(build_benchmark.__file__).parent
+    fresh = json.dumps(build_benchmark.build_real(), indent=2, sort_keys=True) + "\n"
+    assert (root / "benchmark_real.json").read_text("utf-8") == fresh
+    saved = json.loads((root.parent / "bench" / "results_real.json").read_text("utf-8"))
+    assert saved == run_benchmark.run(root / "benchmark_real.json", out_path=None)

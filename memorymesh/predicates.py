@@ -17,12 +17,14 @@ TRUST_DEFAULTS = {SourceKind.changelog: 0.9, SourceKind.ticket: 0.8, SourceKind.
 
 PREDICATES = {"python_version": "functional", "postgres_version": "functional",
               "os": "functional", "owner": "functional", "deploy_status": "functional",
-              "requires_python": "functional", "uses_library": "multi",
+              "requires_python": "functional", "latest_patch": "functional",
+              "support_status": "functional", "uses_library": "multi",
               "depends_on_service": "multi"}
 
 PREDICATE_LABEL = {"python_version": "Python", "postgres_version": "PostgreSQL", "os": "OS",
                    "owner": "owner", "deploy_status": "deploy status",
-                   "requires_python": "required Python", "uses_library": "libraries",
+                   "requires_python": "required Python", "latest_patch": "latest patch",
+                   "support_status": "support status", "uses_library": "libraries",
                    "depends_on_service": "service dependencies"}
 
 # first match wins, checked on the lowercased question (padded so " os " matches at the ends)

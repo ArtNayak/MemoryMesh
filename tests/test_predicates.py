@@ -24,7 +24,7 @@ def test_unknown_predicate_raises_and_known_lowercases():
 
 def test_is_multi_for_all_eight():
     multi = {"uses_library", "depends_on_service"}
-    assert set(p.PREDICATES) >= multi and len(p.PREDICATES) == 8
+    assert set(p.PREDICATES) >= multi and len(p.PREDICATES) == 10
     for name in p.PREDICATES:
         assert p.is_multi(name) == (name in multi)
         assert name in p.PREDICATE_LABEL

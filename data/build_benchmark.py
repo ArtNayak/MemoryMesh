@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import random
 import re
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -203,15 +204,68 @@ def build() -> dict:
     return {"seed": 42, "today": TODAY.isoformat(), "cases": cases}
 
 
+REAL_TODAY = date(2026, 12, 6)
+
+
+def _vkey(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in v.split("."))
+
+
+def real_cases(rng: random.Random, product: str, raw: dict) -> list[dict]:
+    """One case per release line: real patch dates as events, ground truth read straight from the data."""
+    rel = {k: v for k, v in raw["releases"].items() if "releaseDate" in v}
+    patches: dict[str, list[tuple[date, str]]] = {}
+    for v, x in raw["versions"].items():
+        line = max((k for k in rel if v.startswith(k + ".")), key=len, default=None)
+        if line:
+            patches.setdefault(line, []).append((date.fromisoformat(x["date"]), v))
+    cases = []
+    for line in sorted(patches, key=lambda k: (rel[k]["releaseDate"], k)):
+        ps = sorted(patches[line], key=lambda p: (p[0], _vkey(p[1])))
+        assert ps[-1][0] <= REAL_TODAY, f"{product} {line}: patch dated after the fixed 'today'"
+        released = date.fromisoformat(rel[line]["releaseDate"])
+        try:
+            eol = date.fromisoformat(rel[line]["eol"])
+        except (KeyError, TypeError, ValueError):
+            eol = None
+        subject, kind = f"{product}-{line}", "service"
+        events, n = [], 0
+        if eol and eol > released:
+            n += 1
+            events.append(ev(n, released, f(subject, "support_status", "supported", kind, valid_to=eol)))
+        for d, v in ps:
+            n += 1
+            events.append(ev(n, d, f(subject, "latest_patch", v, kind)))
+        truth = lambda day: next((v for d, v in reversed(ps) if d <= day), None)  # noqa: E731
+        span = (ps[-1][0] - ps[0][0]).days
+        days = [ps[0][0] + timedelta(days=rng.randint(0, span)) for _ in range(3)]
+        checks = [cur(subject, "latest_patch", truth(REAL_TODAY))]
+        checks += [asof(subject, "latest_patch", d, truth(d)) for d in days]
+        checks.append(asof(subject, "latest_patch", ps[0][0] - timedelta(days=1), None))
+        if eol and eol > released:
+            checks += [asof(subject, "support_status", eol - timedelta(days=1), "supported"),
+                       asof(subject, "support_status", eol, None),
+                       asof(subject, "support_status", released - timedelta(days=1), None),
+                       cur(subject, "support_status", "supported" if eol > REAL_TODAY else None)]
+        cases.append({"id": subject, "category": f"{product}_real", "events": events, "checks": checks})
+    return cases
+
+
+def build_real() -> dict:
+    rng = random.Random(42)
+    cases = real_cases(rng, "python", load("python")) + real_cases(rng, "postgresql", load("postgresql"))
+    return {"seed": 42, "today": REAL_TODAY.isoformat(), "cases": cases}
+
+
 def write(bench: dict, path: Path) -> None:
     path.write_text(json.dumps(bench, indent=2, sort_keys=True) + "\n", "utf-8")
 
 
-def main() -> None:
-    bench = build()
-    write(bench, HERE / "benchmark.json")
-    print(f"wrote {len(bench['cases'])} cases to {HERE / 'benchmark.json'}")
+def main(real: bool = False) -> None:
+    bench, name = (build_real(), "benchmark_real.json") if real else (build(), "benchmark.json")
+    write(bench, HERE / name)
+    print(f"wrote {len(bench['cases'])} cases ({sum(len(c['events']) for c in bench['cases'])} events) to {HERE / name}")
 
 
 if __name__ == "__main__":
-    main()
+    main("--real" in sys.argv)

@@ -88,12 +88,12 @@ def run(bench_path: Path = ROOT / "data" / "benchmark.json",
 def passed(results: dict) -> bool:
     s = results["systems"]
     mm = s["MemoryMesh"]
-    return (mm["overall"] == 1.0 and mm["decision_accuracy"] == 1.0
+    return (mm["overall"] == 1.0 and mm["decision_accuracy"] in (None, 1.0)  # None: set has no decision checks
             and mm["overall"] > s["NaiveAppend"]["overall"] and mm["overall"] > s["LastWriteWins"]["overall"])
 
 
-def main() -> int:
-    r = run()
+def main(real: bool = False) -> int:
+    r = run(ROOT / "data" / "benchmark_real.json", ROOT / "bench" / "results_real.json") if real else run()
     s = r["systems"]
     pct = lambda x: "  n/a " if x is None else f"{x:6.1%}"  # noqa: E731
     print(f"{'category':26}" + "".join(f"{n:>15}" for n in SYSTEMS))
@@ -106,4 +106,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main("--real" in sys.argv))
