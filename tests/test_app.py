@@ -86,3 +86,30 @@ def test_benchmark_run_equals_saved_results(start):
     click(at, "Run benchmark")
     saved = json.loads((Path(APP).parent / "bench" / "results.json").read_text("utf-8"))
     assert at.session_state.bench == saved
+
+
+def graph_nodes(at: AppTest) -> dict[str, list[str]]:
+    import re
+    page = at.get("iframe")[0].proto.srcdoc
+    nodes = json.loads(re.search(r"nodes = new vis.DataSet\((\[.*?\])\);", page, re.S).group(1))
+    out: dict[str, list[str]] = {}
+    for n in nodes:
+        out.setdefault(n["label"], []).append(n["color"])
+    return out
+
+
+def test_graph_as_of_colours_and_empty_message(start):
+    at = start()
+    click(at, "Load all")
+    at.session_state.g_day = date(2023, 7, 1)
+    at.run()
+    nodes = graph_nodes(at)
+    assert nodes["python_version=3.11"] == ["#2e7d32"]  # the live fact on that date is green, not grey
+    assert nodes["python_version=3.10"].count("#c62828") == 0  # the December rumour did not exist yet
+    at.session_state.g_ctx = "staging"
+    at.run()
+    assert any("Nothing valid on this date" in i.value for i in at.info)
+    at.session_state.g_day = date(2024, 1, 15)
+    at.session_state.g_ctx = "prod"
+    at.run()
+    assert "#c62828" in graph_nodes(at)["python_version=3.10"] and graph_nodes(at)["deploy_status=frozen"] == ["#bdbdbd"]

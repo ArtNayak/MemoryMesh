@@ -24,7 +24,7 @@ STATUS_COLOUR = {"current": "#2e7d32", "historical": "#9e9e9e", "disputed": "#c6
                  "needs_review": "#ef6c00", "expired": "#bdbdbd"}
 EDGE_STYLE = {EdgeType.SUPERSEDES: ("#757575", False), EdgeType.REFINES: ("#1565c0", False),
               EdgeType.CONTRADICTS: ("#c62828", True), EdgeType.DEPENDS_ON: ("#ef6c00", True),
-              EdgeType.HAS_FACT: ("#cfd8dc", False)}
+              EdgeType.HAS_FACT: ("#90a4ae", False)}
 BADGE = {"ADD": "green", "REPLACE": "green", "MODIFY": "blue", "COEXIST": "blue", "REJECT": "red"}
 QUICK = ["What Python is server-a on?", "What Python was server-a on 2023-07-01?",
          "What Python was server-a on 2023-03-01?", "Is the deploy script still valid?",
@@ -141,12 +141,15 @@ def ingest_tab() -> None:
 
 
 def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
-    net = Network(height="600px", width="100%", directed=True, cdn_resources="in_line")
+    net = Network(height="500px", width="100%", directed=True, cdn_resources="in_line")
+    net.barnes_hut(gravity=-15000, spring_length=230, overlap=1)  # spread nodes so labels do not sit on each other
     drawn: dict[str, str] = {}
     label = lambda t: t.replace("<", "＜")  # noqa: E731 - "<" in a label could close pyvis's <script>
 
     def add(f) -> None:
         status = temporal.effective_status(f, d)
+        if status == "historical" and temporal.valid_at(f, d):
+            status = "current"  # as of d this was the live fact, whatever happened to it later
         srcs = "; ".join(f"{x.kind.value}/{x.author} {x.timestamp} trust {x.trust}" for x in store.sources_of(f.id))
         net.add_node(f.id, label=label(f"{f.predicate}={f.object}"), shape="box", color=STATUS_COLOUR[status],
                      font={"color": "white"}, title=html.escape(f"{f.valid_from} -> {f.valid_to or 'open'} | "
@@ -154,8 +157,10 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
         drawn[f.id] = f.subject
 
     for f in store.facts(context=context):
-        if f.status != Status.rejected and (temporal.valid_at(f, d) or temporal.effective_status(f, d) in (
-                "disputed", "needs_review", "expired")):
+        status = temporal.effective_status(f, d)
+        if f.status == Status.disputed and f.recorded_at > d:
+            continue  # a rumour that had not been recorded yet on that date
+        if f.status != Status.rejected and (temporal.valid_at(f, d) or status in ("disputed", "needs_review", "expired")):
             add(f)
     for u, v, t in list(store.G.edges(keys=True)):  # one hop along fact-to-fact edges, so a flagged fact shows what it depends on
         other = store.get_fact(v) if u in drawn and t != EdgeType.HAS_FACT and t != EdgeType.FROM_SOURCE else None
@@ -183,9 +188,10 @@ def graph_tab() -> None:
     with_sources = c.checkbox("Show sources", key="g_src")
     html = graph_html(store, day, context, with_sources)
     if html is None:
-        st.info("Nothing to draw yet: load some events on the Ingest tab.")
+        st.info("Nothing valid on this date in this context." if store.facts() else
+                "Nothing to draw yet: load some events on the Ingest tab.")
         return
-    st.iframe(html, height=620)
+    st.iframe(html, height=520)
     st.markdown(" ".join(f":{c}-badge[{n}]" for n, c in [("current", "green"), ("historical", "gray"),
                 ("disputed", "red"), ("needs review", "orange"), ("entity", "blue")])
                 + "  \nedges: grey = supersedes, blue = refines, red dashed = contradicts, orange dashed = depends on")
