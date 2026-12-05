@@ -187,3 +187,27 @@ def test_run_demo_passes_all_assertions(tmp_path, capsys):
     assert main(tmp_path) == 0
     out = capsys.readouterr().out
     assert "e04 REPLACE r8 f_0004 affected=[f_0001] flagged=[f_0002]" in out and "FAIL" not in out
+
+
+def test_text_only_events_through_extractor_carry_warnings_and_hint_selector(tmp_path):
+    import json as _json
+    from memorymesh.extractor import Extractor
+
+    def chat(**kw):
+        note = kw["messages"][-1]["content"]
+        if "needs 3.11" in note:
+            items = [dict(subject="deploy-script", predicate="requires_python", object="3.11",
+                          depends_on_hint=dict(subject="server-a", predicate="python_version")),
+                     dict(subject="deploy-script", predicate="colour", object="red")]
+        else:
+            items = [dict(subject="server-a", predicate="python_version", object="3.11")]
+        return {"message": {"content": _json.dumps({"facts": items})}}
+
+    mm = MemoryMesh(tmp_path, extractor=Extractor(model="m", chat=chat, usage_log=tmp_path / "u.jsonl"))
+    mm.ingest(event("e1", text="server-a is on 3.11"))
+    [d] = mm.ingest(event("e2", text="deploy-script needs 3.11"))
+    assert d.warnings and d.warnings[0].startswith("dropped fact: ")  # bad fact dropped, warning carried
+    dep = mm.store.get_fact(d.new_fact)
+    assert mm.store.out_ids(dep.id, EdgeType.DEPENDS_ON) == ["f_0001"]  # hint resolved to the current fact
+    mm.ingest(event("e3", day="2024-02-01", facts=[fact(object="3.12", valid_from="2024-02-01")]))
+    assert mm.needs_review("deploy-script", "requires_python")
