@@ -72,3 +72,9 @@ def test_json_round_trip():
     dumped = d.model_dump(mode="json")
     assert dumped["decision"] == "REPLACE" and dumped["at"] == "2026-01-01"
     assert Decision.model_validate(dumped) == d
+
+
+def test_zero_length_interval_only_for_historical():
+    assert _fact(valid_to=D, status="historical").valid_to == D  # same-day replacement (ADR-0021)
+    with pytest.raises(ValueError):
+        _fact(valid_to=D)

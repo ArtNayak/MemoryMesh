@@ -91,8 +91,10 @@ class Fact(BaseModel):
 
     @model_validator(mode="after")
     def _valid_to_after_from(self) -> Fact:
-        if self.valid_to is not None and self.valid_to <= self.valid_from:
-            raise ValueError("valid_to must be after valid_from")
+        if self.valid_to is None or self.valid_to > self.valid_from:
+            return self
+        if self.valid_to < self.valid_from or self.status != Status.historical:
+            raise ValueError("valid_to must be after valid_from")  # equal only for a same-day replacement
         return self
 
 

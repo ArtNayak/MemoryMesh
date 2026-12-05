@@ -4,6 +4,7 @@ from datetime import date
 
 import pytest
 
+from memorymesh import temporal
 from memorymesh.models import DecisionLabel, EdgeType, Entity, SourceKind, Status
 from memorymesh.resolver import resolve
 
@@ -191,8 +192,54 @@ def test_rule_7_refinement_moves_dependents_without_flagging(store, fx, run):
     assert store.out_ids(n.id, EdgeType.DEPENDS_ON) == [other.id]
 
 
-def test_rule_7_needs_dot_boundary(run, fx):
+def test_rule_7_needs_dot_boundary(store, fx, run):
     fx.add_fact(object="3.1", confidence=0.9)
-    # "3.12" is not a refinement of "3.1" → replacement, not rule 7 (rule 8 comes in P3-T07)
-    with pytest.raises(NotImplementedError):
-        run(at=D2, object="3.12")
+    d, *_ = run(at=D2, object="3.12")  # "3.12" does not refine "3.1"
+    assert d.rule == 8
+
+
+def test_rule_8_replace_flags_dependents(store, fx, run):
+    c = fx.add_fact(object="3.10", valid_from=D1, confidence=0.9)
+    dependent = fx.add_fact(subject="app", predicate="requires_python", object="3.10", confidence=0.8)
+    store.add_edge(dependent.id, c.id, EdgeType.DEPENDS_ON)
+    other = fx.add_fact(subject="db", predicate="postgres_version")
+    d, *_ = run(at=D3, object="3.12", depends_on=other.id)
+    n, old, dep = store.get_fact(d.new_fact), store.get_fact(c.id), store.get_fact(dependent.id)
+    assert (d.decision, d.rule, d.reason) == (DecisionLabel.REPLACE, 8, "newer fact replaces current")
+    assert (old.status, old.valid_to) == (Status.historical, D3) and d.affected == [c.id]
+    assert n.status == Status.current and store.out_ids(n.id, EdgeType.SUPERSEDES) == [c.id]
+    assert d.flagged == [dependent.id] and dep.status == Status.needs_review and dep.confidence == 0.4
+    assert store.out_ids(n.id, EdgeType.DEPENDS_ON) == [other.id]
+
+
+def test_rule_8_chat_0_6_vs_changelog_0_9_is_replace_not_dispute(store, fx, run):
+    fx.add_fact(object="3.10", confidence=0.9)
+    d, *_ = run(trust=0.6, at=D2, object="3.12", kind=SourceKind.chat)  # 0.9 - 0.3 float edge
+    assert (d.decision, d.rule) == (DecisionLabel.REPLACE, 8)
+    assert store.get_fact(d.new_fact).status == Status.current
+
+
+def test_rule_8_explicit_valid_to_kept_when_replacement_is_later(store, fx, run):
+    c = fx.add_fact(predicate="deploy_status", object="frozen", valid_to=D3)
+    d, *_ = run(at=D4, predicate="deploy_status", object="open")  # after the freeze ended
+    assert d.rule == 4 and store.get_fact(c.id).valid_to == D3
+
+
+def test_rule_8_replacement_inside_window_closes_early(store, fx, run):
+    c = fx.add_fact(predicate="deploy_status", object="frozen", valid_to=D4)
+    d, *_ = run(at=D3, predicate="deploy_status", object="open")
+    assert d.rule == 8 and store.get_fact(c.id).valid_to == D3
+
+
+def test_rule_8_same_day_tie_gives_zero_length_interval(store, fx, run):
+    c = fx.add_fact(object="3.10", valid_from=D2, confidence=0.9)
+    d, *_ = run(at=D2, object="3.12")
+    old = store.get_fact(c.id)  # must reload without validation error
+    assert d.rule == 8 and (old.valid_from, old.valid_to) == (D2, D2)
+    assert temporal.as_of(store, "server-a", "python_version", D2).id == d.new_fact
+
+
+def test_decision_log_fields(store, fx, run):
+    fx.add_fact(object="3.10", confidence=0.9)
+    d, *_ = run(at=D2, object="3.12")
+    assert d.at == D2 and d.event_id == "e1"

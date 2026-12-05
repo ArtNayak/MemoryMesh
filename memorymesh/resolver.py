@@ -98,4 +98,6 @@ def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = No
             store.add_edge(d_id, n.id, EdgeType.DEPENDS_ON)
         return decide(DecisionLabel.MODIFY, 7, "refinement of current value", [C.id])
 
-    raise NotImplementedError
+    store.add_edge(n.id, C.id, EdgeType.SUPERSEDES)
+    flagged = propagation.propagate(store, C, n.valid_from)
+    return decide(DecisionLabel.REPLACE, 8, "newer fact replaces current", [C.id], flagged)
