@@ -6,9 +6,9 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from memorymesh import entities, resolver, temporal
+from memorymesh import entities, resolver, retrieval, temporal
 from memorymesh.graph_store import GraphStore
-from memorymesh.models import (Decision, DependsOn, EventError, ExtractionError, Event, Fact,
+from memorymesh.models import (AnswerCard, Decision, DependsOn, EventError, ExtractionError, Event, Fact,
                                FactInput, Source, Status)
 from memorymesh.predicates import check_predicate, is_multi, normalize_object, trust_for
 
@@ -77,6 +77,10 @@ class MemoryMesh:
         ent = entities.find_entity(self.store, dep.subject)
         found = ent and self.store.facts(ent.id, dep.predicate, dep.context or context, {Status.current})
         return (found[-1].id, []) if found else (None, ["depends_on not resolved"])
+
+    def ask(self, question: str, as_of: date | None = None, context: str | None = None,
+            today: date | None = None) -> AnswerCard:
+        return retrieval.answer(self.store, question, as_of, context, today)
 
     def query(self, subject: str, predicate: str, context: str = "prod",
               as_of: date | None = None) -> str | None:

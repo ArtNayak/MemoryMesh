@@ -168,3 +168,15 @@ def test_query_multi_valued_is_sorted_comma_joined(mm):
     assert mm.query("server-a", "uses_library") == "attrs,requests,zlib"
     assert mm.query("server-a", "uses_library", as_of=date(2023, 1, 1)) is None
 
+
+
+def test_ask_delegates_to_retrieval(mm, demo_events):
+    replay(mm, demo_events)
+    card = mm.ask("What Python is server-a on?", today=date(2024, 1, 15))
+    assert card.fact.object == "3.12.1"
+    assert mm.ask("What Python was srv-a on?", as_of=date(2023, 3, 1)).fact.object == "3.10"  # alias
+
+
+def test_ask_unknown_entity(mm):
+    card = mm.ask("What Python is ghost on?")
+    assert not card.found and card.text == "No entity matching the question was found."
