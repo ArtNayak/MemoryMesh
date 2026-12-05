@@ -14,3 +14,17 @@ def effective_status(f: Fact, today: date) -> str:
     if f.status == Status.current and f.valid_to is not None and today >= f.valid_to:
         return "expired"
     return f.status.value
+
+
+def as_of_all(store, subject: str, predicate: str, d: date, context: str = "prod") -> list[Fact]:
+    return [f for f in store.facts(subject, predicate, context) if valid_at(f, d)]
+
+
+def as_of(store, subject, predicate, d, context="prod") -> Fact | None:
+    hits = as_of_all(store, subject, predicate, d, context)
+    return hits[-1] if hits else None  # store.facts sorts by (valid_from, id)
+
+
+def history(store, subject, predicate, context="prod") -> list[Fact]:
+    return store.facts(subject, predicate, context,
+                       status={s for s in Status if s != Status.rejected})
