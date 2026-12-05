@@ -1,19 +1,33 @@
 from __future__ import annotations
 
+import json
 from datetime import date
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from memorymesh.graph_store import GraphStore
+from memorymesh.memory import MemoryMesh
 from memorymesh.models import Entity, Fact, Source, SourceKind
 
 D = date(2026, 1, 1)
+DEMO = Path(__file__).parent.parent / "data" / "demo_events.json"
 
 
 @pytest.fixture
 def store(tmp_path):
     return GraphStore(tmp_path)
+
+
+@pytest.fixture
+def mm(tmp_path):
+    return MemoryMesh(tmp_path)
+
+
+@pytest.fixture
+def demo_events():
+    return json.loads(DEMO.read_text("utf-8"))
 
 
 @pytest.fixture

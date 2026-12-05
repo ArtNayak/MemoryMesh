@@ -79,6 +79,9 @@ class GraphStore:
     def get_source(self, id: str) -> Source | None:
         return self._get("source", id)
 
+    def sources(self) -> list[Source]:
+        return self._all("source")
+
     def sources_of(self, fact_id: str) -> list[Source]:
         out = [self.get_source(i) for i in self.out_ids(fact_id, EdgeType.FROM_SOURCE)]
         return sorted((s for s in out if s), key=lambda s: (s.timestamp, s.id))
