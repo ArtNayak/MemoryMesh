@@ -180,3 +180,10 @@ def test_ask_delegates_to_retrieval(mm, demo_events):
 def test_ask_unknown_entity(mm):
     card = mm.ask("What Python is ghost on?")
     assert not card.found and card.text == "No entity matching the question was found."
+
+
+def test_run_demo_passes_all_assertions(tmp_path, capsys):
+    from scripts.run_demo import main
+    assert main(tmp_path) == 0
+    out = capsys.readouterr().out
+    assert "e04 REPLACE r8 f_0004 affected=[f_0001] flagged=[f_0002]" in out and "FAIL" not in out
