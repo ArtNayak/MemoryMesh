@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -70,7 +71,8 @@ def test_html_in_a_fact_cannot_break_the_graph(start):
     page = at.get("iframe")[0].proto.srcdoc
     # "<" becomes a full-width look-alike; pyvis json-escapes ">" and "&", so no tag or </script> reaches the page
     assert "a</script>" not in page and "<img src=x>" not in page and "<b>x</b>" not in page
-    assert r"doc/＜b>x＜/b>&" in page
+    titles = [n.get("title", "") for n in json.loads(re.search(r"nodes = new vis.DataSet\((\[.*?\])\);", page, re.S).group(1))]
+    assert any("doc/＜b>x＜/b>&" in t for t in titles)  # the browser sees the text, with "<" neutralised
 
 
 def test_ollama_off_disables_text_ingest_but_not_the_rest(start):
