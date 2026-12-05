@@ -1,7 +1,10 @@
 """streamlit run app.py — MemoryMesh demo UI. Renders MemoryMesh; holds no business logic (M14)."""
 from __future__ import annotations
 
+import html
 import json
+import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -14,7 +17,7 @@ from memorymesh import temporal
 from memorymesh.baselines import LastWriteWins
 from memorymesh.extractor import Extractor
 from memorymesh.memory import MemoryMesh
-from memorymesh.models import EdgeType, EventError, ExtractionError, SourceKind, Status
+from memorymesh.models import Decision, EdgeType, EventError, ExtractionError, SourceKind, Status
 
 ROOT = Path(__file__).parent
 STATUS_COLOUR = {"current": "#2e7d32", "historical": "#9e9e9e", "disputed": "#c62828",
@@ -44,15 +47,29 @@ def reset() -> None:
     s.lww, s.cursor, s.log, s.n_user = LastWriteWins(), 0, [], 0
 
 
+def fact_text(d: Decision) -> str | None:
+    f = st.session_state.mm.store.get_fact(d.new_fact) if d.new_fact else None
+    return f and f"{f.subject} {f.predicate} = {f.object} (from {f.valid_from})"
+
+
 def init() -> None:
     s = st.session_state
     if "mm" in s:
         return
     s.ollama = ollama_up()
     s.extractor = Extractor()
-    s.mm = MemoryMesh(ROOT / "data" / "runtime" / "app", s.extractor if s.ollama else None)
+    s.mm = MemoryMesh(Path(os.environ.get("MM_APP_DIR", ROOT / "data" / "runtime" / "app")),
+                      s.extractor if s.ollama else None)
     s.events = json.loads((ROOT / "data" / "demo_events.json").read_text("utf-8"))
-    reset()  # a session starts from an empty graph
+    # a browser refresh is a new session: rebuild the UI state from the stored graph (Reset starts empty)
+    done = {x.event_id for x in s.mm.store.sources()}
+    s.cursor = next((i for i, e in enumerate(s.events) if e["id"] not in done), len(s.events))
+    s.lww = LastWriteWins()  # shortcut: typed JSON events added by hand are not replayed into it
+    for e in s.events[:s.cursor]:
+        s.lww.ingest(e)
+    s.n_user = max((int(i[1:]) for i in done if re.fullmatch(r"u\d+", i)), default=0)
+    s.log = [{"event": x["event_id"], "d": (d := Decision(**x)), "fact": fact_text(d)}
+             for x in reversed(s.mm.store.decisions())]
 
 
 def ingest(event: dict) -> None:
@@ -64,9 +81,7 @@ def ingest(event: dict) -> None:
         return
     s.lww.ingest(event)
     for d in decisions:
-        fact = s.mm.store.get_fact(d.new_fact) if d.new_fact else None
-        s.log.insert(0, {"event": event["id"], "d": d, "fact": fact and
-                         f"{fact.subject} {fact.predicate} = {fact.object} (from {fact.valid_from})"})
+        s.log.insert(0, {"event": event["id"], "d": d, "fact": fact_text(d)})
 
 
 def decision_cards(limit: int | None = None) -> None:
@@ -128,13 +143,14 @@ def ingest_tab() -> None:
 def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
     net = Network(height="600px", width="100%", directed=True, cdn_resources="in_line")
     drawn: dict[str, str] = {}
+    label = lambda t: t.replace("<", "＜")  # noqa: E731 - "<" in a label could close pyvis's <script>
 
     def add(f) -> None:
         status = temporal.effective_status(f, d)
         srcs = "; ".join(f"{x.kind.value}/{x.author} {x.timestamp} trust {x.trust}" for x in store.sources_of(f.id))
-        net.add_node(f.id, label=f"{f.predicate}={f.object}", shape="box", color=STATUS_COLOUR[status],
-                     font={"color": "white"}, title=f"{f.valid_from} -> {f.valid_to or 'open'} | {status} | "
-                     f"confidence {f.confidence:.2f} | {srcs}")
+        net.add_node(f.id, label=label(f"{f.predicate}={f.object}"), shape="box", color=STATUS_COLOUR[status],
+                     font={"color": "white"}, title=html.escape(f"{f.valid_from} -> {f.valid_to or 'open'} | "
+                     f"{status} | confidence {f.confidence:.2f} | {srcs}"))
         drawn[f.id] = f.subject
 
     for f in store.facts(context=context):
@@ -146,7 +162,7 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
         if other and v not in drawn and other.status != Status.rejected:
             add(other)
     for e in {*drawn.values()}:
-        net.add_node(e, label=e, shape="box", color="#1565c0", font={"color": "white"})
+        net.add_node(e, label=label(e), shape="box", color="#1565c0", font={"color": "white"})
     for u, v, t in store.G.edges(keys=True):
         t = EdgeType(t)
         if t == EdgeType.FROM_SOURCE:

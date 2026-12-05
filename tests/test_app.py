@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+import ollama
+import pytest
+from streamlit.testing.v1 import AppTest
+
+APP = str(Path(__file__).parent.parent / "app.py")
+QUESTIONS = ["3.12.1", "3.11", "3.10", "needs review", "frozen", "expired", "(staging)"]
+
+
+@pytest.fixture
+def start(tmp_path, monkeypatch):
+    monkeypatch.setenv("MM_APP_DIR", str(tmp_path / "app"))
+    monkeypatch.setattr(ollama, "list", lambda: (_ for _ in ()).throw(ConnectionError("off")))
+
+    def make() -> AppTest:
+        at = AppTest.from_file(APP, default_timeout=60).run()
+        assert not at.exception
+        return at
+    return make
+
+
+def click(at: AppTest, label: str) -> None:
+    next(b for b in at.button if b.label == label).click()
+    at.run()
+    assert not at.exception
+
+
+def test_load_all_matches_demo_table_and_answers_seven_questions(start):
+    at = start()
+    click(at, "Load all")
+    got = [(r["event"], r["d"].decision.value, r["d"].rule) for r in reversed(at.session_state.log)]
+    assert got == [("e01", "ADD", 4), ("e02", "ADD", 4), ("e03", "ADD", 4), ("e04", "REPLACE", 8),
+                   ("e05", "REJECT", 6), ("e06", "COEXIST", 5), ("e07", "REJECT", 2), ("e08", "ADD", 4),
+                   ("e09", "MODIFY", 7), ("e10", "COEXIST", 4)]
+    for i, want in enumerate(QUESTIONS):
+        at.button(key=f"quick{i}").click()
+        at.run()
+        assert not at.exception
+        answer = next(m.value for m in at.markdown if m.value.startswith("### "))
+        assert want in answer, (i, answer)
+        if i == 0:  # last-write-wins is wrong on Q1 and shown as an error box
+            assert any("python_version: 3.11" in e.value for e in at.error)
+
+
+def test_refresh_restores_state_and_reset_empties_it(start):
+    at = start()
+    for _ in range(4):
+        click(at, "Load next event")
+    again = start()  # a browser refresh = a new session on the same stored graph
+    assert again.session_state.cursor == 4 and len(again.session_state.log) == 4
+    assert again.session_state.lww.query("server-a", "python_version") == "3.12"
+    click(again, "Reset memory")
+    assert (again.session_state.cursor, again.session_state.log) == (0, [])
+    assert start().session_state.cursor == 0
+
+
+def test_html_in_a_fact_cannot_break_the_graph(start):
+    at = start()
+    event = {"id": "j1", "date": "2024-01-20", "source": {"kind": "doc", "author": "<b>x</b>&"}, "text": "t",
+             "facts": [{"subject": "server-a", "predicate": "owner", "object": "a</script><img src=x>&b"}]}
+    at.text_area(key="raw").set_value(json.dumps(event))
+    click(at, "Ingest JSON")
+    at.session_state.g_day = date(2024, 1, 20)
+    at.run()
+    page = at.get("iframe")[0].proto.srcdoc
+    # pyvis json-escapes "&" as \u0026, so the browser decodes the tooltip to the entity text, never to a tag
+    assert "a</script>" not in page and "<img src=x>" not in page and "<b>x</b>" not in page
+    assert r"\u0026lt;b\u0026gt;x" in page
+
+
+def test_ollama_off_disables_text_ingest_but_not_the_rest(start):
+    at = start()
+    assert any("text extraction disabled" in e.value for e in at.error)
+    assert next(b for b in at.button if b.label == "Ingest").disabled
+    click(at, "Load all")
+    assert len(at.session_state.log) == 10
+
+
+def test_benchmark_run_equals_saved_results(start):
+    at = start()
+    click(at, "Run benchmark")
+    saved = json.loads((Path(APP).parent / "bench" / "results.json").read_text("utf-8"))
+    assert at.session_state.bench == saved
