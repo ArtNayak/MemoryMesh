@@ -2,6 +2,71 @@
   "n_cases": 55,
   "seed": 42,
   "systems": {
+    "DatedLog": {
+      "as_of_accuracy": 1.0,
+      "by_category": {
+        "as_of_query": {
+          "accuracy": 1.0,
+          "passed": 15,
+          "total": 15
+        },
+        "below_trust_floor": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "context_split": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "dependency": {
+          "accuracy": 0.5,
+          "passed": 5,
+          "total": 10
+        },
+        "duplicate": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "late_backfill": {
+          "accuracy": 1.0,
+          "passed": 15,
+          "total": 15
+        },
+        "low_trust_contradiction": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "multi_valued": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "plain_update": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "refinement": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "time_bound": {
+          "accuracy": 1.0,
+          "passed": 15,
+          "total": 15
+        }
+      },
+      "current_accuracy": 0.7273,
+      "dependency_recall": 0.0,
+      "overall": 0.8095,
+      "passed": 85,
+      "total": 105
+    },
     "LastWriteWins": {
       "as_of_accuracy": 0.375,
       "by_category": {

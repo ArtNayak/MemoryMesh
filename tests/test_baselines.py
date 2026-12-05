@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from memorymesh.baselines import LastWriteWins, NaiveAppend
+from memorymesh.baselines import DatedLog, LastWriteWins, NaiveAppend
 
 
 def ev(id, subject="server-a", obj="3.10", predicate="python_version", **fact):
@@ -12,7 +12,7 @@ def ev(id, subject="server-a", obj="3.10", predicate="python_version", **fact):
             "facts": [{"subject": subject, "predicate": predicate, "object": obj, **fact}]}
 
 
-@pytest.fixture(params=[NaiveAppend, LastWriteWins])
+@pytest.fixture(params=[NaiveAppend, LastWriteWins, DatedLog])
 def base(request):
     return request.param()
 
@@ -67,3 +67,26 @@ def test_demo_replay_lww_is_3_11_not_3_12_1(demo_events):
         b.ingest(e)
     assert b.query("server-a", "python_version") == "3.11"
     assert b.needs_review("deploy-script", "requires_python") is False
+
+
+def test_dated_log_answers_by_scanning_for_the_last_fact_valid_on_the_date():
+    b = DatedLog()
+    b.ingest(ev("e1", obj="3.10", valid_from="2023-01-01"))
+    b.ingest(ev("e2", obj="3.12", valid_from="2023-11-01"))
+    b.ingest(ev("e3", obj="3.11", valid_from="2023-06-01"))  # late backfill is handled by date order
+    q = lambda d=None: b.query("server-a", "python_version", as_of=d and date.fromisoformat(d))  # noqa: E731
+    assert (q("2023-03-01"), q("2023-07-01"), q("2023-12-01"), q()) == ("3.10", "3.11", "3.12", "3.12")
+    assert q("2022-01-01") is None
+
+
+def test_dated_log_handles_expiry_and_context_but_not_trust_or_dependencies():
+    b = DatedLog()
+    b.ingest(ev("e1", predicate="deploy_status", obj="frozen", valid_to="2024-02-01", valid_from="2024-01-01"))
+    assert b.query("server-a", "deploy_status", as_of=date(2024, 1, 31)) == "frozen"
+    assert b.query("server-a", "deploy_status", as_of=date(2024, 2, 1)) is None
+    b.ingest(ev("e2", obj="3.11", context="staging"))
+    assert b.query("server-a", "python_version") is None  # prod unaffected by staging
+    b.ingest(ev("e3", obj="3.12"))
+    b.ingest({**ev("e4", obj="3.9"), "source": {"kind": "rumor", "author": "anon"}})  # trust ignored: later rumor wins
+    assert b.query("server-a", "python_version") == "3.9"
+    assert b.needs_review("server-a", "python_version") is False

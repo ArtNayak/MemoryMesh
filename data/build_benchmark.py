@@ -204,7 +204,7 @@ def build() -> dict:
     return {"seed": 42, "today": TODAY.isoformat(), "cases": cases}
 
 
-REAL_TODAY = date(2026, 12, 6)
+REAL_TODAY = date(2026, 12, 5)  # snapshot date of data/raw; never the wall clock
 
 
 def _vkey(v: str) -> tuple[int, ...]:

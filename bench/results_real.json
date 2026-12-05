@@ -2,6 +2,26 @@
   "n_cases": 48,
   "seed": 42,
   "systems": {
+    "DatedLog": {
+      "as_of_accuracy": 1.0,
+      "by_category": {
+        "postgresql_real": {
+          "accuracy": 1.0,
+          "passed": 270,
+          "total": 270
+        },
+        "python_real": {
+          "accuracy": 1.0,
+          "passed": 162,
+          "total": 162
+        }
+      },
+      "current_accuracy": 1.0,
+      "dependency_recall": null,
+      "overall": 1.0,
+      "passed": 432,
+      "total": 432
+    },
     "LastWriteWins": {
       "as_of_accuracy": 0.1786,
       "by_category": {
@@ -65,5 +85,5 @@
       "total": 432
     }
   },
-  "today": "2026-12-06"
+  "today": "2026-12-05"
 }

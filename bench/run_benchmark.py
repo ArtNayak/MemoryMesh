@@ -7,12 +7,12 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-from memorymesh.baselines import LastWriteWins, NaiveAppend
+from memorymesh.baselines import DatedLog, LastWriteWins, NaiveAppend
 from memorymesh.memory import MemoryMesh
 
 ROOT = Path(__file__).parent.parent
 SCORED = ("current", "as_of", "needs_review")  # checks every system can answer
-SYSTEMS = ("MemoryMesh", "NaiveAppend", "LastWriteWins")
+SYSTEMS = ("MemoryMesh", "NaiveAppend", "LastWriteWins", "DatedLog")  # gate: beat the first three; DatedLog is a reference
 
 
 def _evaluate(system, checks, today: date, decisions: dict) -> list[tuple[dict, bool]]:
@@ -20,9 +20,7 @@ def _evaluate(system, checks, today: date, decisions: dict) -> list[tuple[dict, 
     for c in checks:
         k = c["kind"]
         if k == "current":
-            got = (system.query(c["subject"], c["predicate"], c["context"], as_of=today)
-                   if isinstance(system, MemoryMesh) else system.query(c["subject"], c["predicate"], c["context"]))
-            ok = got == c["expected"]
+            ok = system.query(c["subject"], c["predicate"], c["context"], as_of=today) == c["expected"]
         elif k == "as_of":
             got = system.query(c["subject"], c["predicate"], c["context"], as_of=date.fromisoformat(c["date"]))
             ok = got == c["expected"]
@@ -65,7 +63,7 @@ def run(bench_path: Path = ROOT / "data" / "benchmark.json",
     for case in bench["cases"]:
         with tempfile.TemporaryDirectory() as tmp:
             for name, system in (("MemoryMesh", MemoryMesh(Path(tmp))), ("NaiveAppend", NaiveAppend()),
-                                 ("LastWriteWins", LastWriteWins())):
+                                 ("LastWriteWins", LastWriteWins()), ("DatedLog", DatedLog())):
                 decisions = {}
                 for e in case["events"]:
                     ds = system.ingest(e)
@@ -85,10 +83,10 @@ def run(bench_path: Path = ROOT / "data" / "benchmark.json",
     return results
 
 
-def passed(results: dict) -> bool:
+def passed(results: dict, real: bool = False) -> bool:
     s = results["systems"]
     mm = s["MemoryMesh"]
-    return (mm["overall"] == 1.0 and mm["decision_accuracy"] in (None, 1.0)  # None: set has no decision checks
+    return (mm["overall"] == 1.0 and (mm["decision_accuracy"] == 1.0 or (real and mm["decision_accuracy"] is None))
             and mm["overall"] > s["NaiveAppend"]["overall"] and mm["overall"] > s["LastWriteWins"]["overall"])
 
 
@@ -102,7 +100,7 @@ def main(real: bool = False) -> int:
     print(f"{'OVERALL':26}" + "".join(f"{pct(s[n]['overall']):>15}" for n in SYSTEMS))
     print(f"\nMemoryMesh decision accuracy: {pct(s['MemoryMesh']['decision_accuracy']).strip()}"
           f"   failures: {s['MemoryMesh']['failures'] or 'none'}")
-    return 0 if passed(r) else 1
+    return 0 if passed(r, real) else 1
 
 
 if __name__ == "__main__":

@@ -151,7 +151,7 @@ def test_real_memorymesh_perfect_baselines_lower(real_results):
     assert s["MemoryMesh"]["overall"] == 1.0 and s["MemoryMesh"]["failures"] == []
     assert s["NaiveAppend"]["overall"] < 0.5 and s["LastWriteWins"]["overall"] < 0.5
     assert s["LastWriteWins"]["as_of_accuracy"] < 1.0
-    assert run_benchmark.passed(real_results)
+    assert run_benchmark.passed(real_results, real=True)
 
 
 def test_real_committed_files_match_a_fresh_build():
@@ -160,3 +160,38 @@ def test_real_committed_files_match_a_fresh_build():
     assert (root / "benchmark_real.json").read_text("utf-8") == fresh
     saved = json.loads((root.parent / "bench" / "results_real.json").read_text("utf-8"))
     assert saved == run_benchmark.run(root / "benchmark_real.json", out_path=None)
+
+
+# --- review follow-ups
+def test_real_today_is_pinned_to_the_raw_snapshot(real):
+    assert real["today"] == "2026-12-05"
+
+
+def test_real_event_counts_are_explained(real):
+    kinds = [e["facts"][0]["predicate"] for c in real["cases"] for e in c["events"]]
+    assert (kinds.count("latest_patch"), kinds.count("support_status")) == (790, 48)
+    # 848 versions in the raw files; 58 have no release-line entry (Python 1.x-2.5, PostgreSQL 2.0-7.4)
+    total = sum(len(json.loads((RAW / f"{n}.json").read_text("utf-8"))["versions"]) for n in ("python", "postgresql"))
+    assert total - kinds.count("latest_patch") == 58
+
+
+def test_dated_log_reference_is_perfect_on_real_replay_but_not_on_synthetic(results, real_results):
+    assert real_results["systems"]["DatedLog"]["overall"] == 1.0  # real replay proves engine correctness only
+    assert results["systems"]["DatedLog"]["overall"] < results["systems"]["MemoryMesh"]["overall"]
+    for cat in ("low_trust_contradiction", "below_trust_floor", "multi_valued"):
+        assert results["systems"]["DatedLog"]["by_category"][cat]["accuracy"] < 1.0
+
+
+def _fake(decision, overall=1.0):
+    mm = {"overall": overall, "decision_accuracy": decision}
+    low = {"overall": 0.4}
+    return {"systems": {"MemoryMesh": mm, "NaiveAppend": low, "LastWriteWins": low}}
+
+
+def test_synthetic_gate_still_requires_decision_accuracy_of_100_percent():
+    assert run_benchmark.passed(_fake(1.0))
+    assert not run_benchmark.passed(_fake(0.98))
+    assert not run_benchmark.passed(_fake(None))  # missing decisions only tolerated for the real set
+    assert run_benchmark.passed(_fake(None), real=True)
+    assert not run_benchmark.passed(_fake(0.98), real=True)
+    assert not run_benchmark.passed(_fake(1.0, overall=0.99))
