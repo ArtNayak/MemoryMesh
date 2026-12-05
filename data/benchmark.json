@@ -1,0 +1,3976 @@
+{
+  "cases": [
+    {
+      "category": "plain_update",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.11",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-i"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-08",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-i"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-08",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-i",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-i python_version 3.10"
+        },
+        {
+          "date": "2022-10-25",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-i",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-i python_version 3.11"
+        }
+      ],
+      "id": "plain_update-01"
+    },
+    {
+      "category": "plain_update",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-d"
+        },
+        {
+          "context": "prod",
+          "date": "2019-10-19",
+          "expected": "3.8",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-d"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-19",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-d",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-d python_version 3.8"
+        },
+        {
+          "date": "2020-10-09",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-d",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-d python_version 3.9"
+        }
+      ],
+      "id": "plain_update-02"
+    },
+    {
+      "category": "plain_update",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.11",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-d"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-18",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-d"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-18",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-d",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-d python_version 3.10"
+        },
+        {
+          "date": "2022-10-26",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-d",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-d python_version 3.11"
+        }
+      ],
+      "id": "plain_update-03"
+    },
+    {
+      "category": "plain_update",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-b"
+        },
+        {
+          "context": "prod",
+          "date": "2019-10-22",
+          "expected": "3.8",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-b"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-22",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-b",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-b python_version 3.8"
+        },
+        {
+          "date": "2020-10-22",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-b",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-b python_version 3.9"
+        }
+      ],
+      "id": "plain_update-04"
+    },
+    {
+      "category": "plain_update",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "15",
+          "kind": "current",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-07",
+          "expected": "14",
+          "kind": "as_of",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-07",
+          "facts": [
+            {
+              "object": "14",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 14"
+        },
+        {
+          "date": "2022-10-31",
+          "facts": [
+            {
+              "object": "15",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 15"
+        }
+      ],
+      "id": "plain_update-05"
+    },
+    {
+      "category": "refinement",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8.14",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-b"
+        },
+        {
+          "context": "prod",
+          "expected": false,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "deploy-script"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "MODIFY",
+          "rule": 7
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-29",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-b",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-b python_version 3.8"
+        },
+        {
+          "date": "2019-10-30",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-b"
+              },
+              "object": "3.8",
+              "predicate": "requires_python",
+              "subject": "deploy-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "deploy-script requires_python 3.8"
+        },
+        {
+          "date": "2022-09-17",
+          "facts": [
+            {
+              "object": "3.8.14",
+              "predicate": "python_version",
+              "subject": "server-b",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-b python_version 3.8.14"
+        }
+      ],
+      "id": "refinement-01"
+    },
+    {
+      "category": "refinement",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9.13",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-e"
+        },
+        {
+          "context": "prod",
+          "expected": false,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "deploy-script"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "MODIFY",
+          "rule": 7
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-10",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-e",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-e python_version 3.9"
+        },
+        {
+          "date": "2020-10-11",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-e"
+              },
+              "object": "3.9",
+              "predicate": "requires_python",
+              "subject": "deploy-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "deploy-script requires_python 3.9"
+        },
+        {
+          "date": "2022-05-21",
+          "facts": [
+            {
+              "object": "3.9.13",
+              "predicate": "python_version",
+              "subject": "server-e",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-e python_version 3.9.13"
+        }
+      ],
+      "id": "refinement-02"
+    },
+    {
+      "category": "refinement",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9.15",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-c"
+        },
+        {
+          "context": "prod",
+          "expected": false,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "cron-script"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "MODIFY",
+          "rule": 7
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-17",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-c",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-c python_version 3.9"
+        },
+        {
+          "date": "2020-10-18",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-c"
+              },
+              "object": "3.9",
+              "predicate": "requires_python",
+              "subject": "cron-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "cron-script requires_python 3.9"
+        },
+        {
+          "date": "2022-10-29",
+          "facts": [
+            {
+              "object": "3.9.15",
+              "predicate": "python_version",
+              "subject": "server-c",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-c python_version 3.9.15"
+        }
+      ],
+      "id": "refinement-03"
+    },
+    {
+      "category": "refinement",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8.20",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-k"
+        },
+        {
+          "context": "prod",
+          "expected": false,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "cron-script"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "MODIFY",
+          "rule": 7
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-27",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-k",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-k python_version 3.8"
+        },
+        {
+          "date": "2019-10-28",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-k"
+              },
+              "object": "3.8",
+              "predicate": "requires_python",
+              "subject": "cron-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "cron-script requires_python 3.8"
+        },
+        {
+          "date": "2024-09-18",
+          "facts": [
+            {
+              "object": "3.8.20",
+              "predicate": "python_version",
+              "subject": "server-k",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-k python_version 3.8.20"
+        }
+      ],
+      "id": "refinement-04"
+    },
+    {
+      "category": "refinement",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.10.13",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-w"
+        },
+        {
+          "context": "prod",
+          "expected": false,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "deploy-script"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "MODIFY",
+          "rule": 7
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-11",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-w",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-w python_version 3.10"
+        },
+        {
+          "date": "2021-10-12",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-w"
+              },
+              "object": "3.10",
+              "predicate": "requires_python",
+              "subject": "deploy-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "deploy-script requires_python 3.10"
+        },
+        {
+          "date": "2023-09-03",
+          "facts": [
+            {
+              "object": "3.10.13",
+              "predicate": "python_version",
+              "subject": "server-w",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-w python_version 3.10.13"
+        }
+      ],
+      "id": "refinement-05"
+    },
+    {
+      "category": "late_backfill",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.10",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-j"
+        },
+        {
+          "context": "prod",
+          "date": "2020-10-09",
+          "expected": "3.9",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-j"
+        },
+        {
+          "context": "prod",
+          "date": "2019-10-22",
+          "expected": "3.8",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-j"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 5
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-22",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-j",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-j python_version 3.8"
+        },
+        {
+          "date": "2021-10-17",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-j",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-j python_version 3.10"
+        },
+        {
+          "date": "2021-11-01",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-j",
+              "subject_kind": "server",
+              "valid_from": "2020-10-09"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-j python_version 3.9"
+        }
+      ],
+      "id": "late_backfill-01"
+    },
+    {
+      "category": "late_backfill",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.12",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-m"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-30",
+          "expected": "3.11",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-m"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-16",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-m"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 5
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-16",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-m",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-m python_version 3.10"
+        },
+        {
+          "date": "2023-10-14",
+          "facts": [
+            {
+              "object": "3.12",
+              "predicate": "python_version",
+              "subject": "server-m",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-m python_version 3.12"
+        },
+        {
+          "date": "2023-10-21",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-m",
+              "subject_kind": "server",
+              "valid_from": "2022-10-30"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-m python_version 3.11"
+        }
+      ],
+      "id": "late_backfill-02"
+    },
+    {
+      "category": "late_backfill",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.12",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-v"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-27",
+          "expected": "3.11",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-v"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-13",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-v"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 5
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-13",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-v",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-v python_version 3.10"
+        },
+        {
+          "date": "2023-10-22",
+          "facts": [
+            {
+              "object": "3.12",
+              "predicate": "python_version",
+              "subject": "server-v",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-v python_version 3.12"
+        },
+        {
+          "date": "2023-10-28",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-v",
+              "subject_kind": "server",
+              "valid_from": "2022-10-27"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-v python_version 3.11"
+        }
+      ],
+      "id": "late_backfill-03"
+    },
+    {
+      "category": "late_backfill",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.12",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-n"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-30",
+          "expected": "3.11",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-n"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-12",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-n"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 5
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-12",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-n python_version 3.10"
+        },
+        {
+          "date": "2023-10-17",
+          "facts": [
+            {
+              "object": "3.12",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-n python_version 3.12"
+        },
+        {
+          "date": "2023-10-26",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server",
+              "valid_from": "2022-10-30"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-n python_version 3.11"
+        }
+      ],
+      "id": "late_backfill-04"
+    },
+    {
+      "category": "late_backfill",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "16",
+          "kind": "current",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-21",
+          "expected": "15",
+          "kind": "as_of",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-18",
+          "expected": "14",
+          "kind": "as_of",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 5
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-18",
+          "facts": [
+            {
+              "object": "14",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 14"
+        },
+        {
+          "date": "2023-09-25",
+          "facts": [
+            {
+              "object": "16",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 16"
+        },
+        {
+          "date": "2023-10-22",
+          "facts": [
+            {
+              "object": "15",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database",
+              "valid_from": "2022-10-21"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 15"
+        }
+      ],
+      "id": "late_backfill-05"
+    },
+    {
+      "category": "low_trust_contradiction",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-n"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 6
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-22",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-n python_version 3.8"
+        },
+        {
+          "date": "2020-10-07",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-n python_version 3.9"
+        },
+        {
+          "date": "2020-10-16",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "anon",
+            "kind": "rumor",
+            "trust": null
+          },
+          "text": "server-n python_version 3.8"
+        }
+      ],
+      "id": "low_trust_contradiction-01"
+    },
+    {
+      "category": "low_trust_contradiction",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-h"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 6
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-21",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-h python_version 3.8"
+        },
+        {
+          "date": "2020-10-24",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-h python_version 3.9"
+        },
+        {
+          "date": "2020-11-14",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "anon",
+            "kind": "rumor",
+            "trust": null
+          },
+          "text": "server-h python_version 3.8"
+        }
+      ],
+      "id": "low_trust_contradiction-02"
+    },
+    {
+      "category": "low_trust_contradiction",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.10",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-j"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 6
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-18",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-j",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-j python_version 3.9"
+        },
+        {
+          "date": "2021-10-19",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-j",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-j python_version 3.10"
+        },
+        {
+          "date": "2021-10-24",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-j",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "anon",
+            "kind": "rumor",
+            "trust": null
+          },
+          "text": "server-j python_version 3.9"
+        }
+      ],
+      "id": "low_trust_contradiction-03"
+    },
+    {
+      "category": "low_trust_contradiction",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-y"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 6
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-11-01",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-y",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-y python_version 3.8"
+        },
+        {
+          "date": "2020-10-23",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-y",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-y python_version 3.9"
+        },
+        {
+          "date": "2020-11-11",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-y",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "anon",
+            "kind": "rumor",
+            "trust": null
+          },
+          "text": "server-y python_version 3.8"
+        }
+      ],
+      "id": "low_trust_contradiction-04"
+    },
+    {
+      "category": "low_trust_contradiction",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "14",
+          "kind": "current",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 6
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-13",
+          "facts": [
+            {
+              "object": "13",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 13"
+        },
+        {
+          "date": "2021-10-13",
+          "facts": [
+            {
+              "object": "14",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 14"
+        },
+        {
+          "date": "2021-10-21",
+          "facts": [
+            {
+              "object": "13",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "anon",
+            "kind": "rumor",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 13"
+        }
+      ],
+      "id": "low_trust_contradiction-05"
+    },
+    {
+      "category": "below_trust_floor",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-z"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 1
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-31",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-z python_version 3.8"
+        },
+        {
+          "date": "2020-10-21",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": 0.2
+          },
+          "text": "server-z python_version 3.9"
+        }
+      ],
+      "id": "below_trust_floor-01"
+    },
+    {
+      "category": "below_trust_floor",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-w"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 1
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-18",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-w",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-w python_version 3.8"
+        },
+        {
+          "date": "2020-10-10",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-w",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": 0.2
+          },
+          "text": "server-w python_version 3.9"
+        }
+      ],
+      "id": "below_trust_floor-02"
+    },
+    {
+      "category": "below_trust_floor",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-n"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 1
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-25",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-n python_version 3.9"
+        },
+        {
+          "date": "2021-10-07",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-n",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": 0.2
+          },
+          "text": "server-n python_version 3.10"
+        }
+      ],
+      "id": "below_trust_floor-03"
+    },
+    {
+      "category": "below_trust_floor",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.10",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-s"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 1
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-19",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-s",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-s python_version 3.10"
+        },
+        {
+          "date": "2022-11-10",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-s",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": 0.2
+          },
+          "text": "server-s python_version 3.11"
+        }
+      ],
+      "id": "below_trust_floor-04"
+    },
+    {
+      "category": "below_trust_floor",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "12",
+          "kind": "current",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 1
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-07",
+          "facts": [
+            {
+              "object": "12",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 12"
+        },
+        {
+          "date": "2020-10-12",
+          "facts": [
+            {
+              "object": "13",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": 0.2
+          },
+          "text": "billing-db postgres_version 13"
+        }
+      ],
+      "id": "below_trust_floor-05"
+    },
+    {
+      "category": "duplicate",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.10",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-o"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 2
+        },
+        {
+          "expected": 0.99,
+          "kind": "confidence",
+          "predicate": "python_version",
+          "subject": "server-o"
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-15",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-o",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-o python_version 3.10"
+        },
+        {
+          "date": "2021-10-21",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-o",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "dana",
+            "kind": "ticket",
+            "trust": null
+          },
+          "text": "server-o python_version 3.10"
+        }
+      ],
+      "id": "duplicate-01"
+    },
+    {
+      "category": "duplicate",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-z"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 2
+        },
+        {
+          "expected": 0.99,
+          "kind": "confidence",
+          "predicate": "python_version",
+          "subject": "server-z"
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-06",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-z python_version 3.9"
+        },
+        {
+          "date": "2020-10-12",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "dana",
+            "kind": "ticket",
+            "trust": null
+          },
+          "text": "server-z python_version 3.9"
+        }
+      ],
+      "id": "duplicate-02"
+    },
+    {
+      "category": "duplicate",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.10",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-u"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 2
+        },
+        {
+          "expected": 0.99,
+          "kind": "confidence",
+          "predicate": "python_version",
+          "subject": "server-u"
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-08",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-u",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-u python_version 3.10"
+        },
+        {
+          "date": "2021-10-15",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-u",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "dana",
+            "kind": "ticket",
+            "trust": null
+          },
+          "text": "server-u python_version 3.10"
+        }
+      ],
+      "id": "duplicate-03"
+    },
+    {
+      "category": "duplicate",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-z"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 2
+        },
+        {
+          "expected": 0.99,
+          "kind": "confidence",
+          "predicate": "python_version",
+          "subject": "server-z"
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-26",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-z python_version 3.8"
+        },
+        {
+          "date": "2019-11-25",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "dana",
+            "kind": "ticket",
+            "trust": null
+          },
+          "text": "server-z python_version 3.8"
+        }
+      ],
+      "id": "duplicate-04"
+    },
+    {
+      "category": "duplicate",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "14",
+          "kind": "current",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "REJECT",
+          "rule": 2
+        },
+        {
+          "expected": 0.99,
+          "kind": "confidence",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-01",
+          "facts": [
+            {
+              "object": "14",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 14"
+        },
+        {
+          "date": "2021-10-17",
+          "facts": [
+            {
+              "object": "14",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "dana",
+            "kind": "ticket",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 14"
+        }
+      ],
+      "id": "duplicate-05"
+    },
+    {
+      "category": "context_split",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-i"
+        },
+        {
+          "context": "staging",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-i"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 4
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-18",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-i",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-i python_version 3.8"
+        },
+        {
+          "date": "2020-10-17",
+          "facts": [
+            {
+              "context": "staging",
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-i",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "priya",
+            "kind": "doc",
+            "trust": null
+          },
+          "text": "server-i python_version 3.9"
+        }
+      ],
+      "id": "context_split-01"
+    },
+    {
+      "category": "context_split",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-d"
+        },
+        {
+          "context": "staging",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-d"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 4
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-22",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-d",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-d python_version 3.8"
+        },
+        {
+          "date": "2020-10-24",
+          "facts": [
+            {
+              "context": "staging",
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-d",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "priya",
+            "kind": "doc",
+            "trust": null
+          },
+          "text": "server-d python_version 3.9"
+        }
+      ],
+      "id": "context_split-02"
+    },
+    {
+      "category": "context_split",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.10",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-z"
+        },
+        {
+          "context": "staging",
+          "expected": "3.11",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-z"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 4
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-20",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-z python_version 3.10"
+        },
+        {
+          "date": "2022-10-27",
+          "facts": [
+            {
+              "context": "staging",
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-z",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "priya",
+            "kind": "doc",
+            "trust": null
+          },
+          "text": "server-z python_version 3.11"
+        }
+      ],
+      "id": "context_split-03"
+    },
+    {
+      "category": "context_split",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "3.8",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-g"
+        },
+        {
+          "context": "staging",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-g"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 4
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-19",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-g",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-g python_version 3.8"
+        },
+        {
+          "date": "2020-10-21",
+          "facts": [
+            {
+              "context": "staging",
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-g",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "priya",
+            "kind": "doc",
+            "trust": null
+          },
+          "text": "server-g python_version 3.9"
+        }
+      ],
+      "id": "context_split-04"
+    },
+    {
+      "category": "context_split",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "13",
+          "kind": "current",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "context": "staging",
+          "expected": "14",
+          "kind": "current",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "event": "e01",
+          "kind": "decision",
+          "label": "ADD",
+          "rule": 4
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 4
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-11",
+          "facts": [
+            {
+              "object": "13",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 13"
+        },
+        {
+          "date": "2021-10-20",
+          "facts": [
+            {
+              "context": "staging",
+              "object": "14",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "priya",
+            "kind": "doc",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 14"
+        }
+      ],
+      "id": "context_split-05"
+    },
+    {
+      "category": "multi_valued",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "pandas,pydantic",
+          "kind": "current",
+          "predicate": "uses_library",
+          "subject": "server-x"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 3
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-17",
+          "facts": [
+            {
+              "object": "pandas",
+              "predicate": "uses_library",
+              "subject": "server-x",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-x uses_library pandas"
+        },
+        {
+          "date": "2021-11-08",
+          "facts": [
+            {
+              "object": "pydantic",
+              "predicate": "uses_library",
+              "subject": "server-x",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-x uses_library pydantic"
+        }
+      ],
+      "id": "multi_valued-01"
+    },
+    {
+      "category": "multi_valued",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "flask,requests",
+          "kind": "current",
+          "predicate": "uses_library",
+          "subject": "server-r"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 3
+        }
+      ],
+      "events": [
+        {
+          "date": "2022-10-28",
+          "facts": [
+            {
+              "object": "requests",
+              "predicate": "uses_library",
+              "subject": "server-r",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-r uses_library requests"
+        },
+        {
+          "date": "2022-11-05",
+          "facts": [
+            {
+              "object": "flask",
+              "predicate": "uses_library",
+              "subject": "server-r",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-r uses_library flask"
+        }
+      ],
+      "id": "multi_valued-02"
+    },
+    {
+      "category": "multi_valued",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "numpy,pandas",
+          "kind": "current",
+          "predicate": "uses_library",
+          "subject": "server-l"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 3
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-11-02",
+          "facts": [
+            {
+              "object": "pandas",
+              "predicate": "uses_library",
+              "subject": "server-l",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-l uses_library pandas"
+        },
+        {
+          "date": "2019-11-20",
+          "facts": [
+            {
+              "object": "numpy",
+              "predicate": "uses_library",
+              "subject": "server-l",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-l uses_library numpy"
+        }
+      ],
+      "id": "multi_valued-03"
+    },
+    {
+      "category": "multi_valued",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "pandas,pydantic",
+          "kind": "current",
+          "predicate": "uses_library",
+          "subject": "server-b"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 3
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-16",
+          "facts": [
+            {
+              "object": "pandas",
+              "predicate": "uses_library",
+              "subject": "server-b",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-b uses_library pandas"
+        },
+        {
+          "date": "2019-10-24",
+          "facts": [
+            {
+              "object": "pydantic",
+              "predicate": "uses_library",
+              "subject": "server-b",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-b uses_library pydantic"
+        }
+      ],
+      "id": "multi_valued-04"
+    },
+    {
+      "category": "multi_valued",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": "numpy,pydantic",
+          "kind": "current",
+          "predicate": "uses_library",
+          "subject": "server-l"
+        },
+        {
+          "event": "e02",
+          "kind": "decision",
+          "label": "COEXIST",
+          "rule": 3
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-31",
+          "facts": [
+            {
+              "object": "numpy",
+              "predicate": "uses_library",
+              "subject": "server-l",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-l uses_library numpy"
+        },
+        {
+          "date": "2019-11-08",
+          "facts": [
+            {
+              "object": "pydantic",
+              "predicate": "uses_library",
+              "subject": "server-l",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-l uses_library pydantic"
+        }
+      ],
+      "id": "multi_valued-05"
+    },
+    {
+      "category": "time_bound",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2022-11-21",
+          "expected": "frozen",
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-j"
+        },
+        {
+          "context": "prod",
+          "date": "2022-11-22",
+          "expected": null,
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-j"
+        },
+        {
+          "context": "prod",
+          "expected": null,
+          "kind": "current",
+          "predicate": "deploy_status",
+          "subject": "server-j"
+        }
+      ],
+      "events": [
+        {
+          "date": "2022-10-31",
+          "facts": [
+            {
+              "object": "frozen",
+              "predicate": "deploy_status",
+              "subject": "server-j",
+              "subject_kind": "server",
+              "valid_to": "2022-11-22"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": null
+          },
+          "text": "server-j deploy_status frozen"
+        }
+      ],
+      "id": "time_bound-01"
+    },
+    {
+      "category": "time_bound",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2023-11-09",
+          "expected": "frozen",
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-f"
+        },
+        {
+          "context": "prod",
+          "date": "2023-11-10",
+          "expected": null,
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-f"
+        },
+        {
+          "context": "prod",
+          "expected": null,
+          "kind": "current",
+          "predicate": "deploy_status",
+          "subject": "server-f"
+        }
+      ],
+      "events": [
+        {
+          "date": "2023-10-21",
+          "facts": [
+            {
+              "object": "frozen",
+              "predicate": "deploy_status",
+              "subject": "server-f",
+              "subject_kind": "server",
+              "valid_to": "2023-11-10"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": null
+          },
+          "text": "server-f deploy_status frozen"
+        }
+      ],
+      "id": "time_bound-02"
+    },
+    {
+      "category": "time_bound",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2022-11-17",
+          "expected": "frozen",
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-i"
+        },
+        {
+          "context": "prod",
+          "date": "2022-11-18",
+          "expected": null,
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-i"
+        },
+        {
+          "context": "prod",
+          "expected": null,
+          "kind": "current",
+          "predicate": "deploy_status",
+          "subject": "server-i"
+        }
+      ],
+      "events": [
+        {
+          "date": "2022-11-07",
+          "facts": [
+            {
+              "object": "frozen",
+              "predicate": "deploy_status",
+              "subject": "server-i",
+              "subject_kind": "server",
+              "valid_to": "2022-11-18"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": null
+          },
+          "text": "server-i deploy_status frozen"
+        }
+      ],
+      "id": "time_bound-03"
+    },
+    {
+      "category": "time_bound",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2019-11-12",
+          "expected": "frozen",
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-e"
+        },
+        {
+          "context": "prod",
+          "date": "2019-11-13",
+          "expected": null,
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-e"
+        },
+        {
+          "context": "prod",
+          "expected": null,
+          "kind": "current",
+          "predicate": "deploy_status",
+          "subject": "server-e"
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-28",
+          "facts": [
+            {
+              "object": "frozen",
+              "predicate": "deploy_status",
+              "subject": "server-e",
+              "subject_kind": "server",
+              "valid_to": "2019-11-13"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": null
+          },
+          "text": "server-e deploy_status frozen"
+        }
+      ],
+      "id": "time_bound-04"
+    },
+    {
+      "category": "time_bound",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2022-12-05",
+          "expected": "frozen",
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-o"
+        },
+        {
+          "context": "prod",
+          "date": "2022-12-06",
+          "expected": null,
+          "kind": "as_of",
+          "predicate": "deploy_status",
+          "subject": "server-o"
+        },
+        {
+          "context": "prod",
+          "expected": null,
+          "kind": "current",
+          "predicate": "deploy_status",
+          "subject": "server-o"
+        }
+      ],
+      "events": [
+        {
+          "date": "2022-11-08",
+          "facts": [
+            {
+              "object": "frozen",
+              "predicate": "deploy_status",
+              "subject": "server-o",
+              "subject_kind": "server",
+              "valid_to": "2022-12-06"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "sam",
+            "kind": "chat",
+            "trust": null
+          },
+          "text": "server-o deploy_status frozen"
+        }
+      ],
+      "id": "time_bound-05"
+    },
+    {
+      "category": "as_of_query",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2019-10-18",
+          "expected": "3.8",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-y"
+        },
+        {
+          "context": "prod",
+          "date": "2020-10-07",
+          "expected": "3.9",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-y"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-17",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-y"
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-18",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-y",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-y python_version 3.8"
+        },
+        {
+          "date": "2020-10-07",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-y",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-y python_version 3.9"
+        },
+        {
+          "date": "2021-10-17",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-y",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-y python_version 3.10"
+        }
+      ],
+      "id": "as_of_query-01"
+    },
+    {
+      "category": "as_of_query",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2020-10-09",
+          "expected": "3.9",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-h"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-12",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-h"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-31",
+          "expected": "3.11",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-h"
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-09",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-h python_version 3.9"
+        },
+        {
+          "date": "2021-10-12",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-h python_version 3.10"
+        },
+        {
+          "date": "2022-10-31",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-h python_version 3.11"
+        }
+      ],
+      "id": "as_of_query-02"
+    },
+    {
+      "category": "as_of_query",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2021-10-19",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-g"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-29",
+          "expected": "3.11",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-g"
+        },
+        {
+          "context": "prod",
+          "date": "2023-10-16",
+          "expected": "3.12",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-g"
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-19",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-g",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-g python_version 3.10"
+        },
+        {
+          "date": "2022-10-29",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-g",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-g python_version 3.11"
+        },
+        {
+          "date": "2023-10-16",
+          "facts": [
+            {
+              "object": "3.12",
+              "predicate": "python_version",
+              "subject": "server-g",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-g python_version 3.12"
+        }
+      ],
+      "id": "as_of_query-03"
+    },
+    {
+      "category": "as_of_query",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2020-10-20",
+          "expected": "3.9",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-p"
+        },
+        {
+          "context": "prod",
+          "date": "2021-10-12",
+          "expected": "3.10",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-p"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-27",
+          "expected": "3.11",
+          "kind": "as_of",
+          "predicate": "python_version",
+          "subject": "server-p"
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-20",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-p",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-p python_version 3.9"
+        },
+        {
+          "date": "2021-10-12",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-p",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-p python_version 3.10"
+        },
+        {
+          "date": "2022-10-27",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-p",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-p python_version 3.11"
+        }
+      ],
+      "id": "as_of_query-04"
+    },
+    {
+      "category": "as_of_query",
+      "checks": [
+        {
+          "context": "prod",
+          "date": "2021-10-04",
+          "expected": "14",
+          "kind": "as_of",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "context": "prod",
+          "date": "2022-10-15",
+          "expected": "15",
+          "kind": "as_of",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        },
+        {
+          "context": "prod",
+          "date": "2023-10-02",
+          "expected": "16",
+          "kind": "as_of",
+          "predicate": "postgres_version",
+          "subject": "billing-db"
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-04",
+          "facts": [
+            {
+              "object": "14",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 14"
+        },
+        {
+          "date": "2022-10-15",
+          "facts": [
+            {
+              "object": "15",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 15"
+        },
+        {
+          "date": "2023-10-02",
+          "facts": [
+            {
+              "object": "16",
+              "predicate": "postgres_version",
+              "subject": "billing-db",
+              "subject_kind": "database"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "billing-db postgres_version 16"
+        }
+      ],
+      "id": "as_of_query-05"
+    },
+    {
+      "category": "dependency",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": true,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "backup-script"
+        },
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-o"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-17",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-o",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-o python_version 3.8"
+        },
+        {
+          "date": "2019-10-18",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-o"
+              },
+              "object": "3.8",
+              "predicate": "requires_python",
+              "subject": "backup-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "backup-script requires_python 3.8"
+        },
+        {
+          "date": "2020-10-13",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-o",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-o python_version 3.9"
+        }
+      ],
+      "id": "dependency-01"
+    },
+    {
+      "category": "dependency",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": true,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "backup-script"
+        },
+        {
+          "context": "prod",
+          "expected": "3.10",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-g"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2020-10-12",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-g",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-g python_version 3.9"
+        },
+        {
+          "date": "2020-10-13",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-g"
+              },
+              "object": "3.9",
+              "predicate": "requires_python",
+              "subject": "backup-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "backup-script requires_python 3.9"
+        },
+        {
+          "date": "2021-10-17",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-g",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-g python_version 3.10"
+        }
+      ],
+      "id": "dependency-02"
+    },
+    {
+      "category": "dependency",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": true,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "backup-script"
+        },
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-k"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-27",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-k",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-k python_version 3.8"
+        },
+        {
+          "date": "2019-10-28",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-k"
+              },
+              "object": "3.8",
+              "predicate": "requires_python",
+              "subject": "backup-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "backup-script requires_python 3.8"
+        },
+        {
+          "date": "2020-10-14",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-k",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-k python_version 3.9"
+        }
+      ],
+      "id": "dependency-03"
+    },
+    {
+      "category": "dependency",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": true,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "backup-script"
+        },
+        {
+          "context": "prod",
+          "expected": "3.11",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-h"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-10-22",
+          "facts": [
+            {
+              "object": "3.10",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-h python_version 3.10"
+        },
+        {
+          "date": "2021-10-23",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-h"
+              },
+              "object": "3.10",
+              "predicate": "requires_python",
+              "subject": "backup-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "backup-script requires_python 3.10"
+        },
+        {
+          "date": "2022-11-09",
+          "facts": [
+            {
+              "object": "3.11",
+              "predicate": "python_version",
+              "subject": "server-h",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-h python_version 3.11"
+        }
+      ],
+      "id": "dependency-04"
+    },
+    {
+      "category": "dependency",
+      "checks": [
+        {
+          "context": "prod",
+          "expected": true,
+          "kind": "needs_review",
+          "predicate": "requires_python",
+          "subject": "cron-script"
+        },
+        {
+          "context": "prod",
+          "expected": "3.9",
+          "kind": "current",
+          "predicate": "python_version",
+          "subject": "server-c"
+        },
+        {
+          "event": "e03",
+          "kind": "decision",
+          "label": "REPLACE",
+          "rule": 8
+        }
+      ],
+      "events": [
+        {
+          "date": "2019-10-16",
+          "facts": [
+            {
+              "object": "3.8",
+              "predicate": "python_version",
+              "subject": "server-c",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e01",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-c python_version 3.8"
+        },
+        {
+          "date": "2019-10-17",
+          "facts": [
+            {
+              "depends_on": {
+                "predicate": "python_version",
+                "subject": "server-c"
+              },
+              "object": "3.8",
+              "predicate": "requires_python",
+              "subject": "cron-script",
+              "subject_kind": "script"
+            }
+          ],
+          "id": "e02",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "cron-script requires_python 3.8"
+        },
+        {
+          "date": "2020-10-24",
+          "facts": [
+            {
+              "object": "3.9",
+              "predicate": "python_version",
+              "subject": "server-c",
+              "subject_kind": "server"
+            }
+          ],
+          "id": "e03",
+          "source": {
+            "author": "ops-bot",
+            "kind": "changelog",
+            "trust": null
+          },
+          "text": "server-c python_version 3.9"
+        }
+      ],
+      "id": "dependency-05"
+    }
+  ],
+  "seed": 42,
+  "today": "2025-01-01"
+}
