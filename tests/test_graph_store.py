@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from datetime import date
 
 import pytest
@@ -137,3 +138,18 @@ def test_fx_fixture_builds_linked_facts(store, fx):
     assert (a.id, b.id) == ("f_0001", "f_0002")
     assert [f.id for f in store.facts(subject="server-a")] == ["f_0001", "f_0002"]
     assert store.sources_of("f_0002")[0].id == "s_0002"
+
+
+def test_save_retries_when_replace_is_briefly_locked(store, monkeypatch):
+    real, calls = os.replace, []
+
+    def flaky(a, b):
+        calls.append(1)
+        if len(calls) < 3:
+            raise PermissionError("locked")
+        real(a, b)
+
+    monkeypatch.setattr(os, "replace", flaky)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    store.save()
+    assert len(calls) == 3 and (store.dir / "memory.json").exists()

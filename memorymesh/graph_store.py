@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from pathlib import Path
 
 import networkx as nx
@@ -133,7 +134,13 @@ class GraphStore:
     def save(self) -> None:
         tmp = self._path.with_name(self._path.name + ".tmp")
         tmp.write_text(json.dumps(nx.node_link_data(self.G, edges="edges")), "utf-8")
-        os.replace(tmp, self._path)
+        for attempt in range(5):  # OneDrive/antivirus can hold memory.json for a moment on Windows
+            try:
+                return os.replace(tmp, self._path)
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.1 * (attempt + 1))
 
     def append_decision(self, d: Decision) -> None:
         with self._log.open("a", encoding="utf-8") as fh:
