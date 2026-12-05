@@ -67,4 +67,16 @@ def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = No
         return (decide(DecisionLabel.COEXIST, 4, "new context") if elsewhere
                 else decide(DecisionLabel.ADD, 4, "first fact"))
 
+    if n.valid_from < C.valid_from:
+        n.id = store.new_fact_id()
+        n.status = Status.historical
+        changed = temporal.rechain(G + [n])
+        for f in changed:
+            if f.id != n.id:
+                store.save_fact(f)
+        store.add_fact(n, src.id)
+        dep()
+        return decide(DecisionLabel.COEXIST, 5, "history backfill",
+                      [f.id for f in changed if f.id != n.id])
+
     raise NotImplementedError

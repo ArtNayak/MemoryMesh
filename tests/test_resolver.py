@@ -112,3 +112,35 @@ def test_multiple_expired_current_facts_coexist(store, fx, run):
     fx.add_fact(predicate="deploy_status", object="frozen", valid_from=D2, valid_to=D3)
     d, *_ = run(at=D4, predicate="deploy_status", object="frozen")
     assert d.rule == 4
+
+
+def _replaced_chain(fx):
+    """3.10 (D1→D3, historical) then 3.12 current from D3 — as after demo e04."""
+    a = fx.add_fact(object="3.10", valid_from=D1, valid_to=D3, status=Status.historical)
+    b = fx.add_fact(object="3.12", valid_from=D3, confidence=0.9)
+    return a, b
+
+
+def test_rule_5_backfill_rechains(store, fx, run):
+    a, b = _replaced_chain(fx)
+    other = fx.add_fact(subject="db", predicate="postgres_version")
+    d, *_ = run(at=D4, object="3.11", valid_from=D2, depends_on=other.id)  # arrives late
+    n = store.get_fact(d.new_fact)
+    assert (d.decision, d.rule, d.reason) == (DecisionLabel.COEXIST, 5, "history backfill")
+    assert n.status == Status.historical and (n.valid_from, n.valid_to) == (D2, D3)
+    assert store.get_fact(a.id).valid_to == D2 and d.affected == [a.id]
+    assert store.get_fact(b.id).status == Status.current and d.flagged == []
+    assert store.out_ids(n.id, EdgeType.DEPENDS_ON) == [other.id]
+
+
+def test_rule_5_keeps_explicit_valid_to(store, fx, run):
+    _replaced_chain(fx)
+    d, *_ = run(at=D4, object="3.11", valid_from=D2, valid_to=D2.replace(day=15))
+    assert store.get_fact(d.new_fact).valid_to == D2.replace(day=15)
+
+
+def test_rule_5_chain_is_ordered_afterwards(store, fx, run):
+    _replaced_chain(fx)
+    run(at=D4, object="3.11", valid_from=D2)
+    chain = store.facts("server-a", "python_version")
+    assert [(f.object, f.valid_to) for f in chain] == [("3.10", D2), ("3.11", D3), ("3.12", None)]
