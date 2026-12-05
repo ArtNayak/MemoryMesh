@@ -1,0 +1,204 @@
+{
+  "n_cases": 55,
+  "seed": 42,
+  "systems": {
+    "LastWriteWins": {
+      "as_of_accuracy": 0.375,
+      "by_category": {
+        "as_of_query": {
+          "accuracy": 0.3333,
+          "passed": 5,
+          "total": 15
+        },
+        "below_trust_floor": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "context_split": {
+          "accuracy": 0.5,
+          "passed": 5,
+          "total": 10
+        },
+        "dependency": {
+          "accuracy": 0.5,
+          "passed": 5,
+          "total": 10
+        },
+        "duplicate": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "late_backfill": {
+          "accuracy": 0.3333,
+          "passed": 5,
+          "total": 15
+        },
+        "low_trust_contradiction": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "multi_valued": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "plain_update": {
+          "accuracy": 0.5,
+          "passed": 5,
+          "total": 10
+        },
+        "refinement": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "time_bound": {
+          "accuracy": 0.3333,
+          "passed": 5,
+          "total": 15
+        }
+      },
+      "current_accuracy": 0.4545,
+      "dependency_recall": 0.0,
+      "overall": 0.4286,
+      "passed": 45,
+      "total": 105
+    },
+    "MemoryMesh": {
+      "as_of_accuracy": 1.0,
+      "by_category": {
+        "as_of_query": {
+          "accuracy": 1.0,
+          "passed": 15,
+          "total": 15
+        },
+        "below_trust_floor": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "context_split": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "dependency": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "duplicate": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "late_backfill": {
+          "accuracy": 1.0,
+          "passed": 15,
+          "total": 15
+        },
+        "low_trust_contradiction": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "multi_valued": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "plain_update": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "refinement": {
+          "accuracy": 1.0,
+          "passed": 10,
+          "total": 10
+        },
+        "time_bound": {
+          "accuracy": 1.0,
+          "passed": 15,
+          "total": 15
+        }
+      },
+      "current_accuracy": 1.0,
+      "decision_accuracy": 1.0,
+      "dependency_recall": 1.0,
+      "failures": [],
+      "overall": 1.0,
+      "passed": 105,
+      "total": 105
+    },
+    "NaiveAppend": {
+      "as_of_accuracy": 0.5,
+      "by_category": {
+        "as_of_query": {
+          "accuracy": 0.3333,
+          "passed": 5,
+          "total": 15
+        },
+        "below_trust_floor": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "context_split": {
+          "accuracy": 0.5,
+          "passed": 5,
+          "total": 10
+        },
+        "dependency": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 10
+        },
+        "duplicate": {
+          "accuracy": 1.0,
+          "passed": 5,
+          "total": 5
+        },
+        "late_backfill": {
+          "accuracy": 0.3333,
+          "passed": 5,
+          "total": 15
+        },
+        "low_trust_contradiction": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "multi_valued": {
+          "accuracy": 0.0,
+          "passed": 0,
+          "total": 5
+        },
+        "plain_update": {
+          "accuracy": 0.5,
+          "passed": 5,
+          "total": 10
+        },
+        "refinement": {
+          "accuracy": 0.5,
+          "passed": 5,
+          "total": 10
+        },
+        "time_bound": {
+          "accuracy": 0.3333,
+          "passed": 5,
+          "total": 15
+        }
+      },
+      "current_accuracy": 0.2727,
+      "dependency_recall": 0.0,
+      "overall": 0.381,
+      "passed": 40,
+      "total": 105
+    }
+  },
+  "today": "2025-01-01"
+}
