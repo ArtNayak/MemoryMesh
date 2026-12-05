@@ -1,0 +1,39 @@
+from __future__ import annotations
+
+from datetime import date
+
+from memorymesh import propagation, temporal
+from memorymesh.graph_store import GraphStore
+from memorymesh.models import Decision, DecisionLabel, EdgeType, Fact, Source, Status
+from memorymesh.predicates import (CONFIDENCE_CAP, CORROBORATION_BONUS, DISPUTE_MARGIN,
+                                   TRUST_FLOOR, is_multi)
+
+
+def _active(f: Fact, d: date) -> bool:
+    return f.valid_to is None or d < f.valid_to
+
+
+def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = None) -> Decision:
+    t = src.trust
+    n.confidence = min(t, CONFIDENCE_CAP)
+    n.recorded_at = src.timestamp
+
+    def keep(status: Status) -> None:
+        n.id = store.new_fact_id()
+        n.status = status
+        store.add_fact(n, src.id)
+
+    def dep() -> None:
+        if depends_on:
+            store.add_edge(n.id, depends_on, EdgeType.DEPENDS_ON)
+
+    def decide(label, rule, reason, affected=(), flagged=(), new=True) -> Decision:
+        return Decision(decision=label, rule=rule, reason=reason, new_fact=n.id if new else None,
+                        affected=list(affected), flagged=list(flagged), at=src.timestamp,
+                        event_id=src.event_id)
+
+    if t < TRUST_FLOOR:
+        keep(Status.rejected)
+        return decide(DecisionLabel.REJECT, 1, "below trust floor")
+
+    raise NotImplementedError
