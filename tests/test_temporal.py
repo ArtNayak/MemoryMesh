@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 
+from memorymesh.graph_store import GraphStore
 from memorymesh.models import Status
 from memorymesh.temporal import as_of, as_of_all, effective_status, history, rechain, valid_at
 
@@ -92,3 +93,12 @@ def test_rechain_keeps_earlier_explicit_valid_to(fx):
 def test_rechain_empty_and_single(fx):
     assert rechain([]) == []
     assert rechain([fx.fact(id="f_1")]) == []
+
+
+def test_reload_gives_same_answers(store, fx):
+    _chain(fx)
+    store.save()
+    again = GraphStore(store.dir)
+    for d in (date(2025, 12, 1), date(2026, 1, 15), date(2026, 2, 15), date(2026, 6, 1)):
+        assert as_of(again, "server-a", "python_version", d) == as_of(store, "server-a", "python_version", d)
+    assert history(again, "server-a", "python_version") == history(store, "server-a", "python_version")
