@@ -6,6 +6,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from memorymesh.baselines import LastWriteWins
 from memorymesh.memory import MemoryMesh
 
 ROOT = Path(__file__).parent.parent
@@ -15,7 +16,9 @@ TODAY = date(2024, 1, 15)
 def main(data_dir: Path = ROOT / "data" / "runtime" / "demo") -> int:
     mm = MemoryMesh(data_dir)
     mm.reset()
+    lww = LastWriteWins()
     for e in json.loads((ROOT / "data" / "demo_events.json").read_text("utf-8")):
+        lww.ingest(e)
         for d in mm.ingest(e):
             print(f"{e['id']} {d.decision.value} r{d.rule} {d.new_fact or '-'} "
                   f"affected=[{','.join(d.affected)}] flagged=[{','.join(d.flagged)}]")
@@ -26,6 +29,8 @@ def main(data_dir: Path = ROOT / "data" / "runtime" / "demo") -> int:
         return card
 
     c1 = ask("What Python is server-a on?")
+    lww_answer = lww.query("server-a", "python_version")
+    print(f"LastWriteWins says: {lww_answer}   |   MemoryMesh says: {c1.fact.object}")
     c2 = ask("What Python was server-a on 2023-07-01?")
     c3 = ask("What Python was server-a on 2023-03-01?")
     c4 = ask("Is the deploy script still valid?")
@@ -36,6 +41,7 @@ def main(data_dir: Path = ROOT / "data" / "runtime" / "demo") -> int:
     checks = {
         "1 current Python 3.12.1, earlier 3.12, 1 dispute": c1.fact.object == "3.12.1" and c1.context == "prod"
         and c1.earlier.object == "3.12" and len(c1.disputes) == 1,
+        "1b LastWriteWins gets Q1 wrong (not 3.12.1)": lww_answer != c1.fact.object,
         "2 as of 2023-07-01 is 3.11": (c2.fact.object, c2.fact.valid_from, c2.fact.valid_to)
         == ("3.11", date(2023, 6, 5), date(2023, 11, 15)),
         "3 as of 2023-03-01 is 3.10": c3.fact.object == "3.10",
