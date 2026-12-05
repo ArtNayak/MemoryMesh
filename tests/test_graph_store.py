@@ -153,3 +153,14 @@ def test_save_retries_when_replace_is_briefly_locked(store, monkeypatch):
     monkeypatch.setattr("time.sleep", lambda s: None)
     store.save()
     assert len(calls) == 3 and (store.dir / "memory.json").exists()
+
+
+def test_save_raises_after_five_locked_attempts_and_removes_tmp(store, monkeypatch):
+    def locked(a, b):
+        raise PermissionError("locked")
+
+    monkeypatch.setattr(os, "replace", locked)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    with pytest.raises(PermissionError):
+        store.save()
+    assert not list(store.dir.glob("*.tmp"))

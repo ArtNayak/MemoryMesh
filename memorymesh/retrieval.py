@@ -104,7 +104,7 @@ def _point(store: GraphStore, card: AnswerCard, today: date) -> None:
     card.effective_status = temporal.effective_status(f, today)
     card.sources = store.sources_of(f.id)
     card.history = [h for h in full if h.status != Status.disputed]
-    card.disputes = [h for h in full if h.status == Status.disputed]  # rumors that contradicted any version
+    card.disputes = [h for h in full if h.status == Status.disputed and h.recorded_at <= d]  # only rumors already heard by d
     dep_ids = {i for h in full for i in store.in_ids(h.id, EdgeType.DEPENDS_ON)}
     card.needs_review = [
         n for n in store.facts(status={Status.needs_review}) if n.id in dep_ids]

@@ -139,8 +139,9 @@ class GraphStore:
                 return os.replace(tmp, self._path)
             except PermissionError:
                 if attempt == 4:
+                    tmp.unlink(missing_ok=True)
                     raise
-                time.sleep(0.1 * (attempt + 1))
+                time.sleep(0.05 * (attempt + 1))  # 50-200 ms backoff
 
     def append_decision(self, d: Decision) -> None:
         with self._log.open("a", encoding="utf-8") as fh:

@@ -129,3 +129,10 @@ def test_review_for_entity_without_flags(demo):
 def test_no_fact_recorded_without_history(demo):
     c = demo("What Python was server-a on 2022-01-01?")
     assert not c.found and c.text == "No python_version recorded for server-a on 2022-01-01 (prod)."
+
+
+def test_disputes_only_those_recorded_by_the_as_of_date(demo):
+    assert len(demo("What Python is server-a on?").disputes) == 1  # rumor recorded 2023-11-16
+    assert demo("What Python was server-a on 2023-07-01?").disputes == []
+    assert demo("What Python was server-a on 2023-03-01?").disputes == []
+    assert demo("What Python was server-a on 2023-11-20?").disputes[0].recorded_at == date(2023, 11, 16)
