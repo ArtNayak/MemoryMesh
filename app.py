@@ -142,7 +142,7 @@ def ingest_tab() -> None:
 
 def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
     net = Network(height="500px", width="100%", directed=True, cdn_resources="in_line")
-    net.barnes_hut(gravity=-8000, central_gravity=0.3, spring_length=150, overlap=1)  # default-ish pull, no node on another
+    net.barnes_hut(gravity=-5000, central_gravity=0.4, spring_length=90, overlap=1)  # default-ish pull, no node on another
     drawn: dict[str, str] = {}
     label = lambda t: t.replace("<", "＜")  # noqa: E731 - "<" in a label could close pyvis's <script>
 
@@ -152,7 +152,7 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
             status = "current"  # as of d this was the live fact, whatever happened to it later
         srcs = "; ".join(f"{x.kind.value}/{x.author} {x.timestamp} trust {x.trust}" for x in store.sources_of(f.id))
         net.add_node(f.id, label=label(f"{f.predicate}={f.object}"), shape="box", color=STATUS_COLOUR[status],
-                     font={"color": "white", "size": 18}, title=html.escape(f"{f.valid_from} -> {f.valid_to or 'open'} | "
+                     font={"color": "white", "size": 22}, title=html.escape(f"{f.valid_from} -> {f.valid_to or 'open'} | "
                      f"{status} | confidence {f.confidence:.2f} | {srcs}"))
         drawn[f.id] = f.subject
 
@@ -167,7 +167,7 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
         if other and v not in drawn and other.status != Status.rejected:
             add(other)
     for e in {*drawn.values()}:
-        net.add_node(e, label=label(e), shape="box", color="#1565c0", font={"color": "white", "size": 18})
+        net.add_node(e, label=label(e), shape="box", color="#1565c0", font={"color": "white", "size": 22})
     for u, v, t in store.G.edges(keys=True):
         t = EdgeType(t)
         if t == EdgeType.FROM_SOURCE:
