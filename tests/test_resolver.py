@@ -51,6 +51,14 @@ def test_rule_2_duplicate_corroborates(store, fx, run):
     assert len(store.facts("server-a", "python_version")) == 1  # nothing stored
 
 
+def test_rule_2_same_source_cannot_corroborate_twice(store, fx, run):
+    c = fx.add_fact(object="3.11", confidence=0.7)
+    src = fx.add_source(trust=0.7, timestamp=D2, event_id="e2")
+    for _ in range(3):
+        resolve(store, fx.fact(object="3.11", valid_from=D2), src)
+    assert store.get_fact(c.id).confidence == 0.8
+
+
 def test_rule_2_case_insensitive_and_confidence_cap(store, fx, run):
     c = fx.add_fact(object="Priya", predicate="owner", confidence=0.95)
     d, *_ = run(trust=0.9, at=D2, object="priya", predicate="owner")
@@ -164,3 +172,27 @@ def test_rule_6_dispute_does_not_enter_history_or_as_of(store, fx, run):
     fx.add_fact(object="3.12", confidence=0.9)
     run(trust=0.4, at=D2, object="3.10")
     assert [f.object for f in store.facts("server-a", "python_version", status={Status.current})] == ["3.12"]
+
+
+def test_rule_7_refinement_moves_dependents_without_flagging(store, fx, run):
+    c = fx.add_fact(object="3.12", valid_from=D1, confidence=0.9)
+    dependent = fx.add_fact(subject="app", predicate="requires_python", object="3.12")
+    store.add_edge(dependent.id, c.id, EdgeType.DEPENDS_ON)
+    other = fx.add_fact(subject="db", predicate="postgres_version")
+    d, *_ = run(at=D2, object="3.12.1", depends_on=other.id)
+    n = store.get_fact(d.new_fact)
+    old = store.get_fact(c.id)
+    assert (d.decision, d.rule, d.reason) == (DecisionLabel.MODIFY, 7, "refinement of current value")
+    assert (old.status, old.valid_to) == (Status.historical, D2) and d.affected == [c.id]
+    assert n.status == Status.current and store.out_ids(n.id, EdgeType.REFINES) == [c.id]
+    assert store.out_ids(dependent.id, EdgeType.DEPENDS_ON) == [n.id]
+    assert store.in_ids(c.id, EdgeType.DEPENDS_ON) == []
+    assert store.get_fact(dependent.id).status == Status.current and d.flagged == []
+    assert store.out_ids(n.id, EdgeType.DEPENDS_ON) == [other.id]
+
+
+def test_rule_7_needs_dot_boundary(run, fx):
+    fx.add_fact(object="3.1", confidence=0.9)
+    # "3.12" is not a refinement of "3.1" → replacement, not rule 7 (rule 8 comes in P3-T07)
+    with pytest.raises(NotImplementedError):
+        run(at=D2, object="3.12")

@@ -49,8 +49,8 @@ def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = No
     if C and C.object.casefold() == n.object.casefold():
         if src.id not in store.out_ids(C.id, EdgeType.FROM_SOURCE):
             store.add_edge(C.id, src.id, EdgeType.FROM_SOURCE)
-        C.confidence = min(C.confidence + CORROBORATION_BONUS, CONFIDENCE_CAP)
-        store.save_fact(C)
+            C.confidence = round(min(C.confidence + CORROBORATION_BONUS, CONFIDENCE_CAP), 4)  # once per source
+            store.save_fact(C)
         return decide(DecisionLabel.REJECT, 2, "duplicate; corroborated by new source",
                       [C.id], new=False)
 
@@ -84,5 +84,18 @@ def resolve(store: GraphStore, n: Fact, src: Source, depends_on: str | None = No
         store.add_edge(n.id, C.id, EdgeType.CONTRADICTS)
         return decide(DecisionLabel.REJECT, 6,
                       "lower-trust conflict with corroborated current fact", [C.id])
+
+    keep(Status.current)
+    C.status = Status.historical
+    C.valid_to = n.valid_from if C.valid_to is None else min(C.valid_to, n.valid_from)
+    store.save_fact(C)
+    dep()
+
+    if n.object.casefold().startswith(C.object.casefold() + "."):
+        store.add_edge(n.id, C.id, EdgeType.REFINES)
+        for d_id in store.in_ids(C.id, EdgeType.DEPENDS_ON):
+            store.remove_edge(d_id, C.id, EdgeType.DEPENDS_ON)
+            store.add_edge(d_id, n.id, EdgeType.DEPENDS_ON)
+        return decide(DecisionLabel.MODIFY, 7, "refinement of current value", [C.id])
 
     raise NotImplementedError
