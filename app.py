@@ -47,7 +47,7 @@ code {{font-family: {MONO}; font-size: .85em}}
 [data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {{border-color: #e2dfd8; box-shadow: none}}
 [data-testid="stMetricValue"] {{font-family: {MONO}; font-weight: 500}}
 .stButton button {{box-shadow: none}}
-.st-key-quick button {{justify-content: flex-start}}
+.st-key-quick button, .st-key-quick button > div {{justify-content: flex-start; text-align: left; width: 100%}}
 h3 {{font-size: 1.3rem !important; font-weight: 600 !important; line-height: 1.4 !important}}
 iframe {{border: 1px solid #e2dfd8; border-radius: 4px}}
 </style>"""
