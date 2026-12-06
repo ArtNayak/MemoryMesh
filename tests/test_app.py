@@ -106,12 +106,12 @@ def test_graph_as_of_colours_and_empty_message(start):
     at.session_state.g_day = date(2023, 7, 1)
     at.run()
     nodes = graph_nodes(at)
-    assert nodes["python_version=3.11"] == ["#2d6a4f"]  # the live fact on that date is green, not grey
-    assert nodes["python_version=3.10"].count("#b3261e") == 0  # the December rumour did not exist yet
+    assert nodes["python_version=3.11"] == ["#2f9e6b"]  # the live fact on that date is green, not grey
+    assert nodes["python_version=3.10"].count("#d64550") == 0  # the December rumour did not exist yet
     at.session_state.g_ctx = "staging"
     at.run()
     assert any("Nothing valid on this date" in i.value for i in at.info)
     at.session_state.g_day = date(2024, 1, 15)
     at.session_state.g_ctx = "prod"
     at.run()
-    assert "#b3261e" in graph_nodes(at)["python_version=3.10"] and graph_nodes(at)["deploy_status=frozen"] == ["#d9dde2"]
+    assert "#d64550" in graph_nodes(at)["python_version=3.10"] and graph_nodes(at)["deploy_status=frozen"] == ["#2a2a2a"]

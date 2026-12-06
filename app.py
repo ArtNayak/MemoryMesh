@@ -19,11 +19,11 @@ from memorymesh.memory import MemoryMesh
 from memorymesh.models import Decision, EdgeType, EventError, ExtractionError, SourceKind, Status
 
 ROOT = Path(__file__).parent
-STATUS_COLOUR = {"current": "#2d6a4f", "historical": "#6b7785", "disputed": "#b3261e",
-                 "needs_review": "#b45309", "expired": "#d9dde2"}
-EDGE_STYLE = {EdgeType.SUPERSEDES: ("#6b7785", False), EdgeType.REFINES: ("#1f4e5f", False),
-              EdgeType.CONTRADICTS: ("#b3261e", True), EdgeType.DEPENDS_ON: ("#b45309", True),
-              EdgeType.HAS_FACT: ("#c9ced6", False)}
+STATUS_COLOUR = {"current": "#2f9e6b", "historical": "#6b7785", "disputed": "#d64550",
+                 "needs_review": "#e3b341", "expired": "#2a2a2a"}
+EDGE_STYLE = {EdgeType.SUPERSEDES: ("#8b93a0", False), EdgeType.REFINES: ("#ff7a1a", False),
+              EdgeType.CONTRADICTS: ("#d64550", True), EdgeType.DEPENDS_ON: ("#e3b341", True),
+              EdgeType.HAS_FACT: ("#4a4a4a", False)}
 BADGE = {"ADD": "green", "REPLACE": "green", "MODIFY": "blue", "COEXIST": "blue", "REJECT": "red"}
 QUICK = ["What Python is server-a on?", "What Python was server-a on 2023-07-01?",
          "What Python was server-a on 2023-03-01?", "Is the deploy script still valid?",
@@ -34,22 +34,22 @@ CSS = f"""<style>
 [data-testid="stHeader"], [data-testid="stSidebarCollapsedControl"] {{display: none}}
 .block-container {{max-width: 1180px; padding: 1.4rem 2rem 3rem}}
 .mm-word {{font-size: 1.35rem; font-weight: 650; letter-spacing: -.01em}}
-.mm-sub {{color: #6b7280; font-size: .85rem; margin-top: .1rem}}
-.mm-label {{font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #6b7280; margin: 1.1rem 0 .4rem}}
-.mm-status {{font-size: .8rem; color: #6b7280; text-align: right}}
-.mm-dot {{display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .4rem; background: #b3261e}}
-.mm-dot.ok {{background: #2d6a4f}}
+.mm-sub {{color: #8b8b8b; font-size: .85rem; margin-top: .1rem}}
+.mm-label {{font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8b8b8b; margin: 1.1rem 0 .4rem}}
+.mm-status {{font-size: .8rem; color: #8b8b8b; text-align: right}}
+.mm-dot {{display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .4rem; background: #d64550}}
+.mm-dot.ok {{background: #2f9e6b}}
 code {{font-family: {MONO}; font-size: .85em}}
-.mm-legend {{font-size: .8rem; color: #6b7280; margin-top: .6rem}}
+.mm-legend {{font-size: .8rem; color: #8b8b8b; margin-top: .6rem}}
 .mm-legend i {{display: inline-block; width: .65rem; height: .65rem; border-radius: 2px; margin: 0 .35rem 0 .9rem; vertical-align: -1px}}
 .mm-legend i:first-child {{margin-left: 0}}
 [data-testid="stTabs"] button[role="tab"] {{font-size: .95rem; padding: .5rem 1rem}}
-[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {{border-color: #e2dfd8; box-shadow: none}}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {{border-color: #2a2a2a; box-shadow: none}}
 [data-testid="stMetricValue"] {{font-family: {MONO}; font-weight: 500}}
 .stButton button {{box-shadow: none}}
 .st-key-quick button, .st-key-quick button > div {{justify-content: flex-start; text-align: left; width: 100%}}
 h3 {{font-size: 1.3rem !important; font-weight: 600 !important; line-height: 1.4 !important}}
-iframe {{border: 1px solid #e2dfd8; border-radius: 4px}}
+iframe {{border: 1px solid #2a2a2a; border-radius: 4px}}
 </style>"""
 
 
@@ -173,7 +173,7 @@ def ingest_tab() -> None:
 
 
 def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
-    net = Network(height="500px", width="100%", directed=True, cdn_resources="in_line", bgcolor="#ffffff")
+    net = Network(height="500px", width="100%", directed=True, cdn_resources="in_line", bgcolor="#0a0a0a")
     net.barnes_hut(gravity=-3000, central_gravity=0.5, spring_length=100, overlap=1)  # default-ish pull, no node on another
     drawn: dict[str, str] = {}
     label_ = lambda t: t.replace("<", "＜")  # noqa: E731 - "<" in a label could close pyvis's <script>
@@ -184,7 +184,7 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
             status = "current"  # as of d this was the live fact, whatever happened to it later
         srcs = "; ".join(f"{x.kind.value}/{x.author} {x.timestamp} trust {x.trust}" for x in store.sources_of(f.id))
         net.add_node(f.id, label=label_(f"{f.predicate}={f.object}"), shape="box", color=STATUS_COLOUR[status],
-                     font={"color": "#1c1b19" if status == "expired" else "white", "size": 26, "face": "Segoe UI"},
+                     font={"color": "#ededed" if status in ("expired",) else "#0a0a0a" if status == "needs_review" else "white", "size": 26, "face": "Segoe UI"},
                      title=label_(f"{f.valid_from} to {f.valid_to or 'open'} | {status} | confidence {f.confidence:.2f} | {srcs}"))
         drawn[f.id] = f.subject
 
@@ -199,18 +199,19 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
         if other and v not in drawn and other.status != Status.rejected:
             add(other)
     for e in {*drawn.values()}:
-        net.add_node(e, label=label_(e), shape="box", color="#1c1b19",
-                     font={"color": "white", "size": 26, "face": "Segoe UI"})
+        net.add_node(e, label=label_(e), shape="box", color="#ededed",
+                     font={"color": "#0a0a0a", "size": 26, "face": "Segoe UI"})
     for u, v, t in store.G.edges(keys=True):
         t = EdgeType(t)
         if t == EdgeType.FROM_SOURCE:
             if with_sources and u in drawn:
-                net.add_node(v, label="", shape="dot", size=6, color="#9aa1ab", title=v)
-                net.add_edge(u, v, color="#c9ced6", title="FROM_SOURCE")
+                net.add_node(v, label="", shape="dot", size=6, color="#6b7785", title=v)
+                net.add_edge(u, v, color="#3a3a3a", title="FROM_SOURCE")
         elif v in drawn and (u in drawn or u in drawn.values()):
             colour, dashed = EDGE_STYLE[t]
-            net.add_edge(u, v, color=colour, dashes=dashed, title=t.value)
-    return net.generate_html() if drawn else None
+            net.add_edge(u, v, color=colour, dashes=dashed, title=t.value, width=1 if t == EdgeType.HAS_FACT else 2)
+    dark = "<style>html, body {background: #0a0a0a; margin: 0} .card {border: 0 !important; background: #0a0a0a}</style></head>"
+    return net.generate_html().replace("</head>", dark, 1) if drawn else None
 
 
 def graph_tab() -> None:
@@ -227,9 +228,9 @@ def graph_tab() -> None:
     st.iframe(html, height=520)
     key = "".join(f'<i style="background:{STATUS_COLOUR[k]}"></i>{n}' for k, n in
                   [("current", "current"), ("historical", "historical"), ("disputed", "disputed"),
-                   ("needs_review", "needs review"), ("expired", "expired")]) + '<i style="background:#1c1b19"></i>entity'
-    st.markdown(f'<div class="mm-legend">{key}</div><div class="mm-legend">edges: grey supersedes · teal refines · '
-                'red dashed contradicts · amber dashed depends on</div>', unsafe_allow_html=True)
+                   ("needs_review", "needs review"), ("expired", "expired")]) + '<i style="background:#ededed"></i>entity'
+    st.markdown(f'<div class="mm-legend">{key}</div><div class="mm-legend">edges: grey supersedes · orange refines · '
+                'red dashed contradicts · yellow dashed depends on</div>', unsafe_allow_html=True)
 
 
 def table(facts) -> pd.DataFrame:
