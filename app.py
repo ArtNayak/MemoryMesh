@@ -19,16 +19,42 @@ from memorymesh.memory import MemoryMesh
 from memorymesh.models import Decision, EdgeType, EventError, ExtractionError, SourceKind, Status
 
 ROOT = Path(__file__).parent
-STATUS_COLOUR = {"current": "#2e7d32", "historical": "#9e9e9e", "disputed": "#c62828",
-                 "needs_review": "#ef6c00", "expired": "#bdbdbd"}
-EDGE_STYLE = {EdgeType.SUPERSEDES: ("#757575", False), EdgeType.REFINES: ("#1565c0", False),
-              EdgeType.CONTRADICTS: ("#c62828", True), EdgeType.DEPENDS_ON: ("#ef6c00", True),
-              EdgeType.HAS_FACT: ("#90a4ae", False)}
+STATUS_COLOUR = {"current": "#2d6a4f", "historical": "#6b7785", "disputed": "#b3261e",
+                 "needs_review": "#b45309", "expired": "#d9dde2"}
+EDGE_STYLE = {EdgeType.SUPERSEDES: ("#6b7785", False), EdgeType.REFINES: ("#1f4e5f", False),
+              EdgeType.CONTRADICTS: ("#b3261e", True), EdgeType.DEPENDS_ON: ("#b45309", True),
+              EdgeType.HAS_FACT: ("#c9ced6", False)}
 BADGE = {"ADD": "green", "REPLACE": "green", "MODIFY": "blue", "COEXIST": "blue", "REJECT": "red"}
 QUICK = ["What Python is server-a on?", "What Python was server-a on 2023-07-01?",
          "What Python was server-a on 2023-03-01?", "Is the deploy script still valid?",
          "Was server-a frozen on 2023-12-15?", "Is server-a frozen today?",
          "What Python does server-a run in staging?"]
+MONO = 'Consolas, "Cascadia Mono", monospace'
+CSS = f"""<style>
+[data-testid="stHeader"], [data-testid="stSidebarCollapsedControl"] {{display: none}}
+.block-container {{max-width: 1180px; padding: 1.4rem 2rem 3rem}}
+.mm-word {{font-size: 1.35rem; font-weight: 650; letter-spacing: -.01em}}
+.mm-sub {{color: #6b7280; font-size: .85rem; margin-top: .1rem}}
+.mm-label {{font-size: .72rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #6b7280; margin: 1.1rem 0 .4rem}}
+.mm-status {{font-size: .8rem; color: #6b7280; text-align: right}}
+.mm-dot {{display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .4rem; background: #b3261e}}
+.mm-dot.ok {{background: #2d6a4f}}
+code {{font-family: {MONO}; font-size: .85em}}
+.mm-legend {{font-size: .8rem; color: #6b7280; margin-top: .6rem}}
+.mm-legend i {{display: inline-block; width: .65rem; height: .65rem; border-radius: 2px; margin: 0 .35rem 0 .9rem; vertical-align: -1px}}
+.mm-legend i:first-child {{margin-left: 0}}
+[data-testid="stTabs"] button[role="tab"] {{font-size: .95rem; padding: .5rem 1rem}}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stExpander"] {{border-color: #e2dfd8; box-shadow: none}}
+[data-testid="stMetricValue"] {{font-family: {MONO}; font-weight: 500}}
+.stButton button {{box-shadow: none}}
+.st-key-quick button {{justify-content: flex-start}}
+h3 {{font-size: 1.3rem !important; font-weight: 600 !important; line-height: 1.4 !important}}
+iframe {{border: 1px solid #e2dfd8; border-radius: 4px}}
+</style>"""
+
+
+def label(text: str) -> None:  # text is always a literal from this file, never user input
+    st.markdown(f'<div class="mm-label">{text}</div>', unsafe_allow_html=True)
 
 
 def ollama_up() -> bool:
@@ -84,75 +110,82 @@ def ingest(event: dict) -> None:
 
 
 def decision_cards(limit: int | None = None) -> None:
+    if not st.session_state.log:
+        st.caption("No decisions yet. Load an event and each rule decision appears here.")
     for row in st.session_state.log[:limit]:
         d = row["d"]
         with st.container(border=True):
-            st.markdown(f"**{row['event']}** :{BADGE[d.decision.value]}-badge[{d.decision.value}] rule {d.rule}"
-                        + (f" · {row['fact']}" if row["fact"] else ""))
+            st.markdown(f"**{row['event']}** &nbsp; :{BADGE[d.decision.value]}-badge[{d.decision.value}] &nbsp; rule {d.rule}"
+                        + (f"  \n{row['fact']}" if row["fact"] else ""))
             st.caption(d.reason)
             if d.affected or d.flagged:
-                st.write(f"affected: {', '.join(d.affected) or '-'} · flagged for review: {', '.join(d.flagged) or '-'}")
+                st.caption(f"affected: {', '.join(d.affected) or '-'} · flagged for review: {', '.join(d.flagged) or '-'}")
             for w in d.warnings:
                 st.warning(w)
 
 
 def ingest_tab() -> None:
     s = st.session_state
-    st.subheader("Demo events")
-    nxt = s.events[s.cursor] if s.cursor < len(s.events) else None
-    if nxt:
-        st.info(f"Next: **{nxt['id']}** · {nxt['date']} · {nxt['source']['kind']} · {nxt['text']}")
-    else:
-        st.success("All demo events loaded.")
-    c1, c2 = st.columns(2)
-    if c1.button("Load next event", disabled=nxt is None):
-        ingest(nxt)
-        s.cursor += 1
-        st.rerun()
-    if c2.button("Load all", disabled=nxt is None):
-        for e in s.events[s.cursor:]:
-            ingest(e)
-        s.cursor = len(s.events)
-        st.rerun()
+    left, right = st.columns([5, 6], gap="large")
+    with left:
+        label("Demo events")
+        nxt = s.events[s.cursor] if s.cursor < len(s.events) else None
+        st.progress(s.cursor / len(s.events), text=f"{s.cursor} of {len(s.events)} loaded")
+        if nxt:
+            st.markdown(f"**{nxt['id']}** · {nxt['date']} · {nxt['source']['kind']}  \n> {nxt['text']}")
+        else:
+            st.caption("All demo events are loaded.")
+        c1, c2 = st.columns(2)
+        if c1.button("Load next event", disabled=nxt is None, type="primary", width="stretch"):
+            ingest(nxt)
+            s.cursor += 1
+            st.rerun()
+        if c2.button("Load all", disabled=nxt is None, width="stretch"):
+            for e in s.events[s.cursor:]:
+                ingest(e)
+            s.cursor = len(s.events)
+            st.rerun()
 
-    st.subheader("Free-text note")
-    if not s.ollama:
-        st.warning("Text extraction disabled: Ollama is not reachable. Typed (JSON) events still work.")
-    with st.form("note"):
-        text = st.text_area("Note", placeholder="server-a moved to Ubuntu 24.04 today")
-        a, b, c = st.columns(3)
-        kind = a.selectbox("Source kind", [k.value for k in SourceKind], index=2)
-        author = b.text_input("Author", "ops")
-        day = c.date_input("Note date", date.today())
-        if st.form_submit_button("Ingest", disabled=not s.ollama) and text.strip():
-            s.n_user += 1
-            ingest({"id": f"u{s.n_user:02d}", "date": day.isoformat(), "text": text,
-                    "source": {"kind": kind, "author": author}})
-    with st.expander("Structured JSON event"):
-        raw = st.text_area("One event as JSON", height=160, key="raw")
-        if st.button("Ingest JSON"):
-            try:
-                ingest(json.loads(raw))
-            except (ValueError, TypeError) as e:  # bad JSON or a non-object
-                st.error(f"Invalid JSON event: {e}")
-    st.subheader("Decisions")
-    decision_cards()
+        label("Free-text note")
+        if not s.ollama:
+            st.error("Text extraction disabled: Ollama is not reachable. Typed (JSON) events still work.")
+        with st.form("note", border=False):
+            text = st.text_area("Note", placeholder="server-a moved to Ubuntu 24.04 today", label_visibility="collapsed")
+            a, b, c = st.columns(3)
+            kind = a.selectbox("Source kind", [k.value for k in SourceKind], index=2)
+            author = b.text_input("Author", "ops")
+            day = c.date_input("Note date", date.today())
+            if st.form_submit_button("Ingest", disabled=not s.ollama) and text.strip():
+                s.n_user += 1
+                ingest({"id": f"u{s.n_user:02d}", "date": day.isoformat(), "text": text,
+                        "source": {"kind": kind, "author": author}})
+        with st.expander("Structured JSON event"):
+            raw = st.text_area("One event as JSON", height=160, key="raw")
+            if st.button("Ingest JSON"):
+                try:
+                    ingest(json.loads(raw))
+                except (ValueError, TypeError) as e:  # bad JSON or a non-object
+                    st.error(f"Invalid JSON event: {e}")
+    with right:
+        label(f"Decisions ({len(s.log)})")
+        with st.container(height=680, border=False):
+            decision_cards()
 
 
 def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
-    net = Network(height="500px", width="100%", directed=True, cdn_resources="in_line")
-    net.barnes_hut(gravity=-5000, central_gravity=0.4, spring_length=90, overlap=1)  # default-ish pull, no node on another
+    net = Network(height="500px", width="100%", directed=True, cdn_resources="in_line", bgcolor="#ffffff")
+    net.barnes_hut(gravity=-3000, central_gravity=0.5, spring_length=100, overlap=1)  # default-ish pull, no node on another
     drawn: dict[str, str] = {}
-    label = lambda t: t.replace("<", "＜")  # noqa: E731 - "<" in a label could close pyvis's <script>
+    label_ = lambda t: t.replace("<", "＜")  # noqa: E731 - "<" in a label could close pyvis's <script>
 
     def add(f) -> None:
         status = temporal.effective_status(f, d)
         if status == "historical" and temporal.valid_at(f, d):
             status = "current"  # as of d this was the live fact, whatever happened to it later
         srcs = "; ".join(f"{x.kind.value}/{x.author} {x.timestamp} trust {x.trust}" for x in store.sources_of(f.id))
-        net.add_node(f.id, label=label(f"{f.predicate}={f.object}"), shape="box", color=STATUS_COLOUR[status],
-                     font={"color": "white", "size": 22}, title=label(f"{f.valid_from} to {f.valid_to or 'open'} | "
-                     f"{status} | confidence {f.confidence:.2f} | {srcs}"))
+        net.add_node(f.id, label=label_(f"{f.predicate}={f.object}"), shape="box", color=STATUS_COLOUR[status],
+                     font={"color": "#1c1b19" if status == "expired" else "white", "size": 26, "face": "Segoe UI"},
+                     title=label_(f"{f.valid_from} to {f.valid_to or 'open'} | {status} | confidence {f.confidence:.2f} | {srcs}"))
         drawn[f.id] = f.subject
 
     for f in store.facts(context=context):
@@ -166,13 +199,14 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
         if other and v not in drawn and other.status != Status.rejected:
             add(other)
     for e in {*drawn.values()}:
-        net.add_node(e, label=label(e), shape="box", color="#1565c0", font={"color": "white", "size": 22})
+        net.add_node(e, label=label_(e), shape="box", color="#1c1b19",
+                     font={"color": "white", "size": 26, "face": "Segoe UI"})
     for u, v, t in store.G.edges(keys=True):
         t = EdgeType(t)
         if t == EdgeType.FROM_SOURCE:
             if with_sources and u in drawn:
-                net.add_node(v, label="", shape="dot", size=6, color="#9e9e9e", title=v)
-                net.add_edge(u, v, color="#e0e0e0", title="FROM_SOURCE")
+                net.add_node(v, label="", shape="dot", size=6, color="#9aa1ab", title=v)
+                net.add_edge(u, v, color="#c9ced6", title="FROM_SOURCE")
         elif v in drawn and (u in drawn or u in drawn.values()):
             colour, dashed = EDGE_STYLE[t]
             net.add_edge(u, v, color=colour, dashes=dashed, title=t.value)
@@ -181,7 +215,7 @@ def graph_html(store, d: date, context: str, with_sources: bool) -> str | None:
 
 def graph_tab() -> None:
     store = st.session_state.mm.store
-    a, b, c = st.columns(3)
+    a, b, c = st.columns([2, 2, 3], vertical_alignment="bottom")
     day = a.date_input("As of", date.today(), key="g_day")
     context = b.selectbox("Context", ["prod", "staging"], key="g_ctx")
     with_sources = c.checkbox("Show sources", key="g_src")
@@ -191,9 +225,11 @@ def graph_tab() -> None:
                 "Nothing to draw yet: load some events on the Ingest tab.")
         return
     st.iframe(html, height=520)
-    st.markdown(" ".join(f":{c}-badge[{n}]" for n, c in [("current", "green"), ("historical", "gray"),
-                ("disputed", "red"), ("needs review", "orange"), ("entity", "blue")])
-                + "  \nedges: grey = supersedes, blue = refines, red dashed = contradicts, orange dashed = depends on")
+    key = "".join(f'<i style="background:{STATUS_COLOUR[k]}"></i>{n}' for k, n in
+                  [("current", "current"), ("historical", "historical"), ("disputed", "disputed"),
+                   ("needs_review", "needs review"), ("expired", "expired")]) + '<i style="background:#1c1b19"></i>entity'
+    st.markdown(f'<div class="mm-legend">{key}</div><div class="mm-legend">edges: grey supersedes · teal refines · '
+                'red dashed contradicts · amber dashed depends on</div>', unsafe_allow_html=True)
 
 
 def table(facts) -> pd.DataFrame:
@@ -203,20 +239,23 @@ def table(facts) -> pd.DataFrame:
 
 def ask_tab() -> None:
     s = st.session_state
-    st.write("Quick questions")
-    for i, q in enumerate(QUICK):
-        st.button(q, key=f"quick{i}", on_click=lambda q=q: s.update(q=q))
-    question = st.text_input("Question", key="q")
-    a, b, c = st.columns(3)
-    as_of = a.date_input("As of", date.today(), key="a_day") if a.checkbox("Choose a date") else None
-    context = b.selectbox("Context", ["auto", "prod", "staging"])
-    phrase = c.checkbox("Phrase with LLM", disabled=not s.ollama)
-    if not question.strip():
-        return
-    card = s.mm.ask(question, as_of, None if context == "auto" else context, date.today())
-    left, right = st.columns(2)
+    left, right = st.columns([4, 7], gap="large")
     with left:
-        st.markdown("#### MemoryMesh")
+        label("Try a question")
+        with st.container(key="quick"):
+            for i, q in enumerate(QUICK):
+                st.button(q, key=f"quick{i}", on_click=lambda q=q: s.update(q=q), width="stretch")
+    with right:
+        question = st.text_input("Question", key="q", placeholder="Ask about a server, a version or a date")
+        a, b, c = st.columns(3, vertical_alignment="bottom")
+        as_of = a.date_input("As of", date.today(), key="a_day") if a.checkbox("Choose a date") else None
+        context = b.selectbox("Context", ["auto", "prod", "staging"])
+        phrase = c.checkbox("Phrase with LLM", disabled=not s.ollama)
+        if not question.strip():
+            st.caption("Pick a question on the left or type your own. Answers come from the graph, not from the model.")
+            return
+        card = s.mm.ask(question, as_of, None if context == "auto" else context, date.today())
+        label("MemoryMesh")
         if phrase:
             try:
                 st.markdown(f"### {s.extractor.phrase(card)}")
@@ -225,20 +264,22 @@ def ask_tab() -> None:
         st.markdown(f"### {card.text}")
         if card.sources:
             st.caption("Sources: " + ", ".join(f"{x.kind.value}/{x.author} ({x.timestamp})" for x in card.sources))
-    with right:
-        st.markdown("#### Last-write-wins would say")
+        label("Last-write-wins would say")
         if card.entity and card.predicate and card.intent in ("CURRENT", "AS_OF"):
             lww = s.lww.query(card.entity, card.predicate, card.context.value)
             mine = card.fact.object if card.fact else None
             (st.success if lww == mine else st.error)(f"{card.entity} {card.predicate}: {lww}")
         else:
             st.caption("Only for a single-fact question.")
-    for title, facts in (("History", card.history), ("Disputes", card.disputes), ("Needs review", card.needs_review)):
-        with st.expander(f"{title} ({len(facts)})", expanded=title == "History" and bool(facts)):
-            st.dataframe(table(facts)) if facts else st.write("None.")
-    with st.expander(f"Sources ({len(card.sources)})"):
-        st.dataframe(pd.DataFrame([{"kind": x.kind.value, "author": x.author, "date": x.timestamp, "trust": x.trust}
-                                   for x in card.sources]))
+        for title, facts in (("History", card.history), ("Disputes", card.disputes), ("Needs review", card.needs_review)):
+            with st.expander(f"{title} ({len(facts)})", expanded=title == "History" and bool(facts)):
+                if facts:
+                    st.dataframe(table(facts), hide_index=True)
+                else:
+                    st.write("None.")
+        with st.expander(f"Sources ({len(card.sources)})"):
+            st.dataframe(pd.DataFrame([{"kind": x.kind.value, "author": x.author, "date": x.timestamp, "trust": x.trust}
+                                       for x in card.sources]), hide_index=True)
 
 
 def benchmark_tab() -> None:
@@ -254,26 +295,29 @@ def benchmark_tab() -> None:
     if res is None:
         return
     sysm = res["systems"]
-    rows = {c: {n: sysm[n]["by_category"][c]["accuracy"] for n in SYSTEMS} for c in sysm["MemoryMesh"]["by_category"]}
-    rows["OVERALL"] = {n: sysm[n]["overall"] for n in SYSTEMS}
-    df = pd.DataFrame(rows).T
-    st.dataframe(df.style.format("{:.1%}"))
-    st.bar_chart(df)
-    st.metric("MemoryMesh decision accuracy", f"{sysm['MemoryMesh']['decision_accuracy']:.0%}")
+    label("Overall accuracy")
+    for col, n in zip(st.columns(len(SYSTEMS)), SYSTEMS):
+        col.metric(n, f"{sysm[n]['overall']:.1%}")
+    label("By category")
+    df = pd.DataFrame({c: {n: sysm[n]["by_category"][c]["accuracy"] for n in SYSTEMS}
+                       for c in sysm["MemoryMesh"]["by_category"]}).T
+    st.dataframe(df.style.format("{:.0%}"), width="stretch")
+    st.caption(f"MemoryMesh decision accuracy (rule and outcome): {sysm['MemoryMesh']['decision_accuracy']:.0%}")
 
 
 def main() -> None:
-    st.set_page_config(page_title="MemoryMesh", layout="wide")
+    st.set_page_config(page_title="MemoryMesh", layout="wide", initial_sidebar_state="collapsed")
+    st.markdown(CSS, unsafe_allow_html=True)
     init()
     s = st.session_state
-    with st.sidebar:
-        st.title("MemoryMesh")
-        st.caption("Conflict-aware temporal memory for infrastructure facts")
-        if st.button("Reset memory"):
-            reset()
-            st.rerun()
-        (st.success if s.ollama else st.error)(f"Ollama {'ready' if s.ollama else 'not reachable: text extraction disabled'}")
-        st.caption(f"Model: {s.extractor.model}")
+    head, status, btn = st.columns([6, 3, 1.6], vertical_alignment="center")
+    head.markdown('<div class="mm-word">MemoryMesh</div><div class="mm-sub">Conflict-aware temporal memory for infrastructure facts</div>',
+                  unsafe_allow_html=True)
+    status.markdown(f'<div class="mm-status"><span class="mm-dot {"ok" if s.ollama else ""}"></span>'
+                    f'{s.extractor.model if s.ollama else "Ollama offline"}</div>', unsafe_allow_html=True)
+    if btn.button("Reset memory", width="stretch"):
+        reset()
+        st.rerun()
     for tab, fn in zip(st.tabs(["Ingest", "Graph", "Ask", "Benchmark"]),
                        (ingest_tab, graph_tab, ask_tab, benchmark_tab)):
         with tab:
