@@ -1,5 +1,7 @@
 # MemoryMesh — Project Documentation and Build Plan
 
+> **Initial plan; later decisions are in the ADRs, and current results are in the README.**
+
 Dec 5, 2026 · @Atharva
 
 ## Summary

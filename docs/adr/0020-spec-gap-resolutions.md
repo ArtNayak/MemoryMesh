@@ -21,7 +21,7 @@ Order 1→8 exactly as SPEC. Rule 5 uses strict `<`; equal `valid_from` with a d
 - `depends_on` / `depends_on_hint` are structured selectors, not words (ADR-0010).
 - `expired` status derived, not stored (ADR-0005). `recorded_at`/decision `at` = event date.
 - "in <Month> <Year>" → last day of month (ADR-0009). Fuzzy entity match has a digit-equality guard (ADR-0008).
-- LongMemEval stays as an **optional stretch, built last** (ADR-0021, Phase 9). `data/memory.json` default path unused (ADR-0015).
+- LongMemEval stays as an **optional stretch, built last** (ADR-0027, Phase 9). `data/memory.json` default path unused (ADR-0015).
 - Rule 8 reason text: `"newer fact replaces current"`.
 
 ## 7. Known limits (document in README; do not fix)

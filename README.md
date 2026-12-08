@@ -1,5 +1,7 @@
 # MemoryMesh — conflict-aware, temporal graph memory for infrastructure facts
 
+[![CI](https://github.com/ArtNayak/MemoryMesh/actions/workflows/ci.yml/badge.svg)](https://github.com/ArtNayak/MemoryMesh/actions/workflows/ci.yml)
+
 SNH-AI-03 · AI track · Atharva Nayak · SNH'26 (1–6 December 2026)
 
 AI agents and engineers keep notes such as "server-a runs Python 3.11". Notes go stale, contradict each other, repeat, arrive late
@@ -56,6 +58,17 @@ each answer) and **Benchmark**. A browser refresh restores the stored memory; **
 click Reset memory, then Load all.
 
 "7 questions": the brief lists six, and the "was it frozen then, and is it frozen today" question is asked as two.
+
+## Run with Docker
+
+```bash
+docker build -t memorymesh .
+docker run -p 8501:8501 memorymesh
+```
+
+Then open http://localhost:8501. Free-text extraction is off in the container (the UI shows "Ollama offline") unless it can reach
+an Ollama server: pass `-e OLLAMA_HOST=http://host.docker.internal:11434` to use one running on the host. Everything else, including
+the demo, the Graph and Ask tabs and the benchmark, works without it.
 
 ## How it works
 
@@ -167,7 +180,7 @@ NVIDIA RTX 4050 Laptop GPU. The 3B model needs about 1.9 GB.
 
 ## Documentation and licence
 
-The original brief is [docs/SPEC.md](docs/SPEC.md); every design decision is an ADR in [docs/adr/](docs/adr/). Code is MIT-licensed
+The spec and build plan is [docs/SPEC.md](docs/SPEC.md) (written before the build; the ADRs and this README are current); every design decision is an ADR in [docs/adr/](docs/adr/). Code is MIT-licensed
 ([LICENSE](LICENSE)); third-party data terms are in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Disclosure

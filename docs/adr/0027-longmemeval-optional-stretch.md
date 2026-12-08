@@ -1,4 +1,4 @@
-# ADR-0021 LongMemEval check is an optional stretch (Phase 9)
+# ADR-0027 LongMemEval check is an optional stretch (Phase 9)
 Status: Accepted · Modules: none new (script only)
 
 **Decision.** Keep the SPEC's LongMemEval check, but only after P0–P8 are done and the README is committed. It is exploratory, never required by a gate, and no deliverable depends on it. Reported as "small exploratory sample", not a benchmark score.
