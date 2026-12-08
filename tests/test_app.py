@@ -77,7 +77,7 @@ def test_html_in_a_fact_cannot_break_the_graph(start):
 
 def test_ollama_off_disables_text_ingest_but_not_the_rest(start):
     at = start()
-    assert any("text extraction disabled" in e.value for e in at.error)
+    assert any("text extraction disabled" in e.value.lower() for e in at.error)
     assert next(b for b in at.button if b.label == "Ingest").disabled
     click(at, "Load all")
     assert len(at.session_state.log) == 10
@@ -106,12 +106,12 @@ def test_graph_as_of_colours_and_empty_message(start):
     at.session_state.g_day = date(2023, 7, 1)
     at.run()
     nodes = graph_nodes(at)
-    assert nodes["python_version=3.11"] == ["#2e7d32"]  # the live fact on that date is green, not grey
-    assert nodes["python_version=3.10"].count("#c62828") == 0  # the December rumour did not exist yet
+    assert nodes["python_version=3.11"] == ["#2f9e6b"]  # the live fact on that date is green, not grey
+    assert nodes["python_version=3.10"].count("#d64550") == 0  # the December rumour did not exist yet
     at.session_state.g_ctx = "staging"
     at.run()
     assert any("Nothing valid on this date" in i.value for i in at.info)
     at.session_state.g_day = date(2024, 1, 15)
     at.session_state.g_ctx = "prod"
     at.run()
-    assert "#c62828" in graph_nodes(at)["python_version=3.10"] and graph_nodes(at)["deploy_status=frozen"] == ["#bdbdbd"]
+    assert "#d64550" in graph_nodes(at)["python_version=3.10"] and graph_nodes(at)["deploy_status=frozen"] == ["#2a2a2a"]
