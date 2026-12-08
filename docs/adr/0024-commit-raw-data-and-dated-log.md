@@ -1,0 +1,7 @@
+# ADR-0024 Commit raw release data; DatedLog reference baseline; pinned real "today"
+Status: Accepted (auto) · Modules: M11, M12 · Amends ADR-0023 and the ARCHITECTURE layout
+
+- `data/raw/python.json` and `postgresql.json` (~65 KB, MIT, endoflife-date/release-data) are committed and credited in `THIRD_PARTY.md` (a new root file). A fresh clone then needs no network and no skipped tests. `.gitignore` no longer ignores `data/raw/`.
+- The real-data set pins `today` = 2026-12-05 (snapshot date of the raw files) as `REAL_TODAY` in the builder; never the wall clock, so committed files always equal a fresh build.
+- Real-set arithmetic: 848 versions in the files = 790 replayed `latest_patch` events + 58 versions with no release-line entry (Python 1.x–2.5, PostgreSQL 2.0–7.4, no EOL data); plus 48 `support_status` events = 838 events.
+- A third baseline `DatedLog` (M11) is a *reference*, not part of the gate: a plain log answering "last fact valid on the date" (no trust, conflict, dependency handling). Measured: 100% on the real replay (so that set proves the engine handles real timelines, not an advantage over simpler time-aware memory) and 81.0% on the synthetic set (fails low-trust, trust floor, multi-valued, dependency). The gate still means MemoryMesh = 100% and strictly above NaiveAppend and LastWriteWins. `passed(results, real)` tolerates a missing decision accuracy only for the real set.

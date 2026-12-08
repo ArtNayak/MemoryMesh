@@ -1,0 +1,7 @@
+# ADR-0021 LongMemEval check is an optional stretch (Phase 9)
+Status: Accepted · Modules: none new (script only)
+
+**Decision.** Keep the SPEC's LongMemEval check, but only after P0–P8 are done and the README is committed. It is exploratory, never required by a gate, and no deliverable depends on it. Reported as "small exploratory sample", not a benchmark score.
+**Entry conditions (all):** P5 green, P6 ACTIVE (needs the extractor), README done (P8-T02), time left before the cutoff, and the Hugging Face download works (`curl -L -o data/raw/longmemeval_oracle.json https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_oracle.json` returns a few-MB JSON; a login prompt or failure means skip).
+**Allowed new file:** `bench/run_longmemeval.py` only (plus `tests/test_longmemeval.py` for the loader/grader with a tiny inline fixture). Raw data stays in git-ignored `data/raw/`. Output `bench/longmemeval_results.json`.
+**Method:** load oracle file, keep `question_type == "knowledge-update"`, take the first 20; per question ingest each evidence session as text events (`date` = session date, source kind `chat`, one event per session) through the extractor into a fresh `MemoryMesh`; ask the question with `as_of = question_date`; pass if the expected answer string (casefold) appears in the card text. Note: the SPEC's predicate registry is infrastructure-only, so many chat facts will be dropped — the README must say this limits the score; do not add predicates to chase it.

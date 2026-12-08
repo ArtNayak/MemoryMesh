@@ -5,7 +5,9 @@ __pycache__/
 .remember/
 CLAUDE.md
 .claude/
-docs/
+docs/*
+!docs/SPEC.md
+!docs/adr/
 graphify-out/
 data/runtime/
 data/memory.json

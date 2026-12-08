@@ -1,0 +1,4 @@
+# ADR-0011 Synthetic benchmark with two baselines
+Status: Accepted · Modules: M11, M12
+
+55 cases = 11 categories × 5, `random.seed(42)`, real versions/dates from `data/raw/python.json` and `postgresql.json` (event dates ≥ release date). Each case = ordered events + `checks`. Check kinds: `current` (expected object or null), `as_of` (date → object or null), `needs_review` (bool), `decision` (event id → label, MemoryMesh only). Cross-system table scores only the first three kinds (a check passes iff the system's answer equals expected); decision accuracy is reported on its own line. Overall = passed checks / total checks. Baselines: NaiveAppend, LastWriteWins (M11). MemoryMesh < 100% on its own set = a bug; never hand-edit `results.json`. The PPT states the set is synthetic and built alongside the rules. Full schema and category recipes: M12.

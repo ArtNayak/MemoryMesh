@@ -157,6 +157,11 @@ NVIDIA RTX 4050 Laptop GPU. The 3B model needs about 1.9 GB.
 - A 3B model sometimes picks a wrong predicate. Validation drops impossible output, but a plausible wrong fact is stored (with
   chat-level trust) like any other note.
 
+## Documentation and licence
+
+The original brief is [docs/SPEC.md](docs/SPEC.md); every design decision is an ADR in [docs/adr/](docs/adr/). Code is MIT-licensed
+([LICENSE](LICENSE)); third-party data terms are in [THIRD_PARTY.md](THIRD_PARTY.md).
+
 ## Disclosure
 
 Built during SNH'26 (1–6 December 2026) with AI-assisted coding (Claude Code). Third-party components: endoflife-date/release-data
