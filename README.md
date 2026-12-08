@@ -8,9 +8,17 @@ validity dates, source, trust and dependencies, and decides every conflict with 
 text, but it never decides what is true.
 
 ```text
-"Which Python is server-a on?"      MemoryMesh: 3.12.1 (prod, since 2023-11-15)     Last-write-wins: 3.11  (wrong)
+"Which Python is server-a on?"      MemoryMesh: 3.12.1 (prod, since 2023-12-08)     Last-write-wins: 3.11  (wrong)
 "Is the deploy script still valid?" MemoryMesh: needs review (it requires 3.10, replaced 2023-11-15)
 ```
+
+**Graph tab** — the memory after the 10 demo events (green current, grey historical, red disputed, amber needs review):
+
+![Graph tab with the 10 demo events loaded](docs/img/graph-tab.png)
+
+**Ask tab** — MemoryMesh's answer next to what a last-write-wins memory would say (red = wrong):
+
+![Ask tab: MemoryMesh says 3.12.1, last-write-wins says 3.11](docs/img/ask-tab.png)
 
 ## Setup
 

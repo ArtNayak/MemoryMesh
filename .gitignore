@@ -8,6 +8,7 @@ CLAUDE.md
 docs/*
 !docs/SPEC.md
 !docs/adr/
+!docs/img/
 graphify-out/
 data/runtime/
 data/memory.json
