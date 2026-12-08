@@ -10,7 +10,7 @@ MemoryMesh (SNH-AI-03) is feasible with fully open data and a local LLM, and can
 
 **Three choices that keep it small:**
 
-- **The conflict engine is deterministic rules, not an LLM.** It is fast, testable, and easy to explain in the viva. The LLM is used only to turn free text into structured facts.
+- **The conflict engine is deterministic rules, not an LLM.** It is fast, testable, and easy to explain. The LLM is used only to turn free text into structured facts.
 - **The graph is NetworkX saved to a JSON file.** No database server to install.
 - **The LLM runs locally through Ollama.** No API key, no login, no rate limits.
 
@@ -21,7 +21,6 @@ MemoryMesh (SNH-AI-03) is feasible with fully open data and a local LLM, and can
 | Deadline | 6 December 2026, time not stated |
 | Entry | Individual only |
 | AI-assisted coding | Allowed, but you must be able to explain the code |
-| Submission | Problem, solution, tech used, PPT (Drive link, PDF), GitHub repo, demo video (max 5 min) |
 | Judging | Technical 25%, Innovation 20%, Impact 20%, UX 15%, Scalability 10%, Demo 10% |
 
 > **Revision note (project docs).** The rule fixes below (rule 6 rounding, definition of C, `min()` on `valid_to`, `rechain`, digit-guarded entity matching, regression tests) are merged into this file. Remaining deliberate differences between this brief and the build are listed in `docs/adr/0020-spec-gap-resolutions.md` §6 (extra files `entities.py` and `memory.py`; `rumor` source kind; structured `depends_on` selectors; `expired` derived not stored; event date as `recorded_at`; "in Month Year" means month end; phase order with temporal and propagation before the resolver) and `docs/adr/0021-longmemeval-optional-stretch.md` (LongMemEval is an optional last phase). Precedence: module docs > ADRs > this file.
@@ -70,7 +69,7 @@ Format: `{"releases": {"3.12": {"releaseDate": "2023-10-02", "eol": "2028-10-31"
 
 **Considered and not used:**
 
-- **MemoryAgentBench FactConsolidation** (MIT, Hugging Face): good conflict data, but its smallest stream is about 6k tokens of numbered facts in a long context, which adds loading and LLM time without changing the demo. Mention it in the PPT as related work.
+- **MemoryAgentBench FactConsolidation** (MIT, Hugging Face): good conflict data, but its smallest stream is about 6k tokens of numbered facts in a long context, which adds loading and LLM time without changing the demo.
 - **LoCoMo** (Snap Research): CC BY-NC 4.0, and its questions test conversation recall more than fact updates. Not needed.
 - **endoflife.date API and peps.python.org JSON:** same data as the GitHub files, but they are live web APIs. The GitHub files avoid any API dependency.
 
@@ -335,7 +334,7 @@ If `facts` is present it is used directly; if only `text` is present the extract
 
 ## Benchmark and test plan
 
-A generated set of 55 conflict cases (11 categories × 5) with known answers is scored for MemoryMesh and two baselines; the numbers you report are whatever the script prints, so run it before writing the PPT.
+A generated set of 55 conflict cases (11 categories × 5) with known answers is scored for MemoryMesh and two baselines; the numbers you report are whatever the script prints.
 
 **How cases are generated** (`build_benchmark.py`, fixed `random.seed(42)`): pick a random entity (`server-b` … `server-z`, `billing-db`, `etl-job`), pick real versions from `python.json` or `postgresql.json`, and set each event date on or after that version's real release date. Each case is a short event list plus one or more questions with the expected answer and the expected decision label.
 
@@ -367,7 +366,7 @@ A generated set of 55 conflict cases (11 categories × 5) with known answers is 
 | (11 rows from the script) |  |  |  |
 | Overall |  |  |  |
 
-By design, LastWriteWins is expected to fail late backfill, low-trust contradiction, context split, time-bound, as-of and dependency cases, and NaiveAppend to fail most updates. If MemoryMesh scores below 100% on its own generated set, that is a bug to fix, and say plainly in the PPT that the set is synthetic and was built alongside the rules.
+By design, LastWriteWins is expected to fail late backfill, low-trust contradiction, context split, time-bound, as-of and dependency cases, and NaiveAppend to fail most updates. If MemoryMesh scores below 100% on its own generated set, that is a bug to fix. The set is synthetic and was built alongside the rules.
 
 **Unit tests** (`pytest`, written in the 22:15 and 23:45 blocks):
 
@@ -429,8 +428,7 @@ The largest risk is running out of time, so every fallback below removes work ra
 | LLM returns bad facts | Pydantic drops them, wrong predicates | Demo uses the structured facts in `demo_events.json`; show text ingest on one simple sentence only |
 | Rule bugs in edge cases | Benchmark category below 100% | Fix the rule with a failing test first; never hand-edit results |
 | pyvis graph unreadable | Overlapping labels | Show only server-a's neighbourhood; hide rejected facts |
-| Viva questions on AI-written code | Cannot explain a module | Read `docs/NOTES.md`; the resolver is the one module to know line by line |
-| Plagiarism or originality check | Similarity to Zep or Graphiti | Your code is written from this spec; cite Zep as related work in the PPT |
+| Plagiarism or originality check | Similarity to Zep or Graphiti | Your code is written from this spec. Cite Zep as related work |
 
 ## Sources
 
@@ -439,7 +437,6 @@ Pages opened and checked on 5 December 2026.
 - [SNH'26 home: timeline, rules summary, judging](https://snh.hiringspectov.com/)
 - [SNH'26 AI track problem statements](https://snh.hiringspectov.com/tracks/ai/)
 - [SNH'26 official rules](https://snh.hiringspectov.com/rules/)
-- [SNH'26 submission form](https://snh.hiringspectov.com/submission/) and [PPT format](https://snh.hiringspectov.com/submission/format/)
 - [endoflife-date/release-data on GitHub](https://github.com/endoflife-date/release-data) (MIT; python.json and postgresql.json downloaded and inspected)
 - [LongMemEval repository](https://github.com/xiaowu0162/LongMemEval) and [dataset on Hugging Face](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned) (MIT)
 - [LongMemEval paper, ICLR 2025](https://arxiv.org/abs/2410.10813v2)
