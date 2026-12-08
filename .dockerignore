@@ -1,0 +1,10 @@
+.git
+.venv
+.github
+__pycache__
+.pytest_cache
+.remember
+.claude
+graphify-out
+logs
+data/runtime
