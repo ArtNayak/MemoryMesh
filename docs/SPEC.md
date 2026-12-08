@@ -1,12 +1,10 @@
-# MemoryMesh — Project Documentation and Build Plan
-
-> **Initial plan; later decisions are in the ADRs, and current results are in the README.**
+# MemoryMesh — Project Specification
 
 Dec 5, 2026 · @Atharva
 
 ## Summary
 
-MemoryMesh (SNH-AI-03) is feasible with fully open data and a local LLM, and can be finished in about 12 hours of vibe-coded work if the scope below is held. The submission deadline is 6 December 2026 with no time of day stated, so this plan aims to submit by 16:00 IST on 6 December.
+MemoryMesh (SNH-AI-03) is feasible with fully open data and a local LLM, and can be finished in about 12 hours of vibe-coded work if the scope below is held. The submission deadline is 6 December 2026 with no time of day stated.
 
 **What gets built:** a conflict-aware memory for an engineering team's infrastructure knowledge (servers, services, versions, owners, freezes). It ingests notes and changelog entries, stores facts in a temporal graph, decides for every new fact whether to add, replace, modify, keep alongside, or reject it, flags facts that depend on something that changed, and answers "what is true now" and "what was true on date X" with sources.
 
@@ -26,8 +24,6 @@ MemoryMesh (SNH-AI-03) is feasible with fully open data and a local LLM, and can
 | Submission | Problem, solution, tech used, PPT (Drive link, PDF), GitHub repo, demo video (max 5 min) |
 | Judging | Technical 25%, Innovation 20%, Impact 20%, UX 15%, Scalability 10%, Demo 10% |
 
-Check the submission page or the organisers' announcements for the exact cutoff time before you start. If it turns out to be noon, cut at the 10:00 line in the build plan.
-
 > **Revision note (project docs).** The rule fixes below (rule 6 rounding, definition of C, `min()` on `valid_to`, `rechain`, digit-guarded entity matching, regression tests) are merged into this file. Remaining deliberate differences between this brief and the build are listed in `docs/adr/0020-spec-gap-resolutions.md` §6 (extra files `entities.py` and `memory.py`; `rumor` source kind; structured `depends_on` selectors; `expired` derived not stored; event date as `recorded_at`; "in Month Year" means month end; phase order with temporal and propagation before the resolver) and `docs/adr/0021-longmemeval-optional-stretch.md` (LongMemEval is an optional last phase). Precedence: module docs > ADRs > this file.
 
 ## Feasibility analysis
@@ -41,8 +37,8 @@ Verdict: **feasible, no change of project needed.** Every risk below was checked
 | LLM cost or rate limits | Chose a local model | Ollama runs models on your laptop with no account and no rate limits. The LLM only does text-to-fact extraction, so a 3B model is enough | Pass, check your RAM (8 GB minimum) |
 | Graph too slow to build in a day | Scoped storage | NetworkX plus a JSON file; no database install. Rules-based engine is under 300 lines | Pass |
 | Hard to prove it works | Planned evaluation | A generated benchmark of 55 conflict cases with known answers, scored against two baselines. No LLM needed to score it | Pass |
-| Time: about 18 hours to deadline | Hour plan with cut lines | Core build about 12 hours, with 6 hours of sleep and submission by 16:00. LLM extraction and the external benchmark are cuttable | Tight but doable |
-| Rules: originality and disclosure | Read the official rules | AI tools and open-source allowed; disclose datasets, models and libraries; be able to explain the code | Pass if disclosed (Submission section) |
+| Time: about 18 hours to deadline | Hour plan with cut lines | Core build about 12 hours, with 6 hours of sleep. LLM extraction and the external benchmark are cuttable | Tight but doable |
+| Rules: originality and disclosure | Read the official rules | AI tools and open-source allowed; disclose datasets, models and libraries; be able to explain the code | Pass if disclosed (see the README disclosure) |
 
 The two items for you to verify before starting are listed under Data sources (Hugging Face download, only needed for the stretch goal) and Tech stack (Ollama runs on your laptop).
 
@@ -199,7 +195,7 @@ Definitions for a new fact **N** (trust `t` from its source): **G** = existing f
 {"decision": "REPLACE", "rule": 8, "reason": "newer fact replaces current", "new_fact": "f_0004", "affected": ["f_0001"], "flagged": ["f_0002"], "at": "2023-11-15"}
 ```
 
-**Resolver pseudocode** (paste into Claude Code as the spec):
+**Resolver pseudocode**:
 
 ```python
 def resolve(n: Fact, src: Source) -> Decision:
@@ -337,33 +333,6 @@ memorymesh/
 
 If `facts` is present it is used directly; if only `text` is present the extractor fills it. The demo ships with both, so it runs without the LLM.
 
-## Build plan
-
-About 12 working hours across tonight and tomorrow, with submission at 16:00 IST on 6 December and the engine finished before you sleep. Each block ends with a "done when" check; do not start the next block until it passes.
-
-| When (IST) | Block | Done when |
-| --- | --- | --- |
-| Sat 21:45–22:15 | Setup: repo, venv, packages, Ollama pull, download the two data files, `git init` | `ollama run` answers; both JSON files in `data/raw/` |
-| 22:15–23:45 | `models.py`, `predicates.py`, `graph_store.py`, `resolver.py` + `tests/test_resolver.py` (one test per rule) | 8 resolver tests pass |
-| 23:45–00:45 | `temporal.py`, `propagation.py` + tests | as-of, rechain, expiry and propagation tests pass |
-| 00:45–01:45 | `build_demo_scenario.py`, `retrieval.py` (rule-based), a CLI script that ingests the demo and prints the 6 demo answers | All 6 demo answers correct in the terminal. **Commit and sleep.** |
-| Sun 08:00–09:15 | `build_benchmark.py`, `baselines.py`, `run_benchmark.py` | Results table prints; MemoryMesh beats both baselines |
-| 09:15–10:15 | `extractor.py` with Ollama; wire text-only events through it | A typed note becomes a stored fact with a decision |
-| 10:15–12:45 | `app.py`: Ingest, Graph, Ask, Benchmark tabs | Full demo runs in the browser from an empty graph |
-| 12:45–13:30 | README (setup, architecture, rules, results, disclosures), cleanup, push to GitHub | Fresh clone runs with the README steps |
-| 13:30–14:30 | PPT, export to PDF, upload to Google Drive, set "anyone with the link" | Link opens in a private window |
-| 14:30–15:30 | Record the demo video (under 5 minutes), upload, get link | Video link plays in a private window |
-| 15:30–16:00 | Fill and submit the form | Confirmation received |
-
-**Cut lines** (if you are behind at these times, cut and move on):
-
-- **01:45, demo answers not all correct:** sleep anyway; fix first thing at 08:00 and drop the LLM block.
-- **10:15, extractor not working:** drop it. Ingest structured facts only and say "text extraction via local LLM is the next step" in the video.
-- **12:45, UI incomplete:** keep Ingest and Ask; show the graph as a static pyvis HTML and the benchmark as a printed table.
-- **The LongMemEval stretch goal:** skip it unless the README is pushed by 12:00; no deliverable depends on it.
-
-If the deadline turns out to be earlier than 16:00, keep the order and cut from the 09:15 block onwards.
-
 ## Benchmark and test plan
 
 A generated set of 55 conflict cases (11 categories × 5) with known answers is scored for MemoryMesh and two baselines; the numbers you report are whatever the script prints, so run it before writing the PPT.
@@ -418,7 +387,7 @@ By design, LastWriteWins is expected to fail late backfill, low-trust contradict
 
 **Optional LongMemEval check** (stretch, only with time left): load `longmemeval_oracle.json`, keep questions with `question_type == "knowledge-update"`, take the first 20, extract facts from each evidence session with the session date as `valid_from`, ask with `as_of = question_date`, and grade by whether the expected answer string appears in the reply. Report it as a small exploratory sample, not a benchmark score.
 
-## Demo scenario and video script
+## Demo scenario
 
 Ten events about one server trigger every rule the judges need to see, and six questions prove the results; the Python versions and dates are real (3.11 released 2022-10-24, 3.12 on 2023-10-02, 3.12.1 on 2023-12-07).
 
@@ -450,152 +419,12 @@ Ten events about one server trigger every rule the judges need to see, and six q
 
 What LastWriteWins would say for contrast: after e06 it answers 3.11 as current, and after e10 it answers 3.11 for prod. Show this side by side in the Ask tab; it is the clearest argument for the project.
 
-**Video script (under 5 minutes):**
-
-| Time | Show | Say |
-| --- | --- | --- |
-| 0:00–0:30 | Title slide, then the problem slide | Memories go stale, conflict, repeat and expire; plain memory stores return the wrong fact |
-| 0:30–1:00 | Architecture slide | Facts are graph nodes with time, source and dependencies; deterministic rules decide; local LLM only extracts |
-| 1:00–2:45 | Ingest tab, step through e01–e10; Graph tab after e04, e05, e06, e10 | Read each decision card aloud; point at green (current), grey (historical), red (disputed), orange (needs review) |
-| 2:45–3:30 | Ask tab, the six questions, then the LastWriteWins comparison | Answers cite sources and dates; the baseline gets 3.11 wrong |
-| 3:30–4:15 | Benchmark tab | 55 cases, 11 categories, per-category table versus two baselines |
-| 4:15–4:45 | Type a fresh note into Ingest ("server-a moved to Ubuntu 24.04 today") | The local model turns text into a fact and the same rules apply |
-| 4:45–5:00 | Closing slide | Limits and next steps in one line each |
-
-Record with OBS or the Windows Game Bar at 1080p; do one dry run first and keep the graph to the ten demo events so it stays readable.
-
-## Submission checklist and PPT outline
-
-The official [PPT format](https://snh.hiringspectov.com/submission/format/) requires five sections plus an AI-track checklist that asks for token usage and latency, so the extractor must log both from the start.
-
-**PPT slides (follow the official order):**
-
-| Slide | Official section | Content |
-| --- | --- | --- |
-| 1 | Basic information | Atharva Nayak, AI track, Project ID, "MemoryMesh: Conflict-Aware Long-Term AI Memory" |
-| 2 | Problem and context | SNH-AI-03; stale and conflicting memories; users: engineers and AI agents using an infra knowledge base; why it matters: wrong answers from outdated facts |
-| 3 | Solution overview | Architecture diagram (from this doc); what was built during the hackathon |
-| 4 | Solution overview | The 8 conflict rules as a table; graph schema picture |
-| 5 | AI track guidance | AI approach: LLM information extraction (local Qwen2.5 3B via Ollama) + rule-based temporal knowledge graph; AI-powered components: extractor, optional answer wording |
-| 6 | Impact and demo summary | Benchmark table vs two baselines; differentiators: backfill, trust-aware disputes, context, dependency propagation; demo flow |
-| 7 | AI track checklist | Filled table below |
-| 8 | Limits and next steps | Synthetic benchmark; one domain; next: learned trust, embeddings, LongMemEval run |
-
-**AI track checklist, and how to get each number:**
-
-| Item | Value or how to measure |
-| --- | --- |
-| Models and providers | Qwen2.5 3B Instruct, run locally via Ollama; no cloud API |
-| Datasets | endoflife-date/release-data (MIT); self-generated demo and 55-case benchmark |
-| Fine-tuning and training time | None; no training |
-| Token usage for 2–3 scenarios | Log `prompt_eval_count` and `eval_count` from each Ollama response; report for the e04 note, the e06 backfill note and the free-typed Ubuntu note |
-| End-to-end latency | Time ingest (extract + resolve + save) and ask with `time.perf_counter()`; report median of 5 runs, with and without LLM |
-| GPU and VRAM | Your laptop's CPU/GPU and RAM; Qwen2.5 3B needs about 2 GB of memory |
-| Embeddings or vector DB | None; fuzzy name matching and a graph store |
-| Pipeline details | Text → LLM extraction → Pydantic validation → rule resolver → NetworkX temporal graph → rule-based retrieval → answer card |
-
-**Form fields:**
-
-- [ ] Registration ID and Project ID
-- [ ] Full name, email, mobile
-- [ ] Problem statement: SNH-AI-03 MemoryMesh (paste the brief's problem in one paragraph)
-- [ ] Proposed solution: the Summary section's first two paragraphs, reworded in your voice
-- [ ] Technologies used: Python, NetworkX, Pydantic, RapidFuzz, Ollama (Qwen2.5 3B), Streamlit, PyVis, pandas, pytest
-- [ ] PPT: PDF on Google Drive, "anyone with the link can view", tested in a private window
-- [ ] GitHub repo: public, README with setup, architecture, rules, results and disclosures
-- [ ] Demo video: under 5 minutes, link tested in a private window
-
-**Disclosure paragraph for the README and PPT** (the rules require it):
-
-> Built during SNH'26 (1–6 December 2026) with AI-assisted coding (Claude Code). Third-party components: endoflife-date/release-data (MIT) for version release dates; Ollama with Qwen2.5 3B for text extraction; open-source Python libraries listed in requirements.txt. The benchmark is self-generated.
-
-## Claude Code prompts
-
-Export this doc as Markdown, save it in the repo as `docs/SPEC.md`, and give Claude Code these prompts one at a time, in build-plan order; commit after each one passes its check.
-
-1. **Core engine (22:15).**
-
-   ```text
-   Read docs/SPEC.md. Build memorymesh/models.py, predicates.py, graph_store.py and
-   resolver.py exactly as the "Graph schema" and "Conflict engine rules" sections say.
-   Use networkx MultiDiGraph, pydantic models, dates as datetime.date. graph_store
-   saves with node_link_data to a path given at construction. Every resolve() call
-   returns a Decision and appends it to decisions.jsonl. Then write
-   tests/test_resolver.py with one test per rule 1-8 asserting decision, statuses
-   and edges. Run pytest and fix until green. Keep it simple: no extra features.
-   ```
-2. **Time and dependencies (23:45).**
-
-   ```text
-   Following docs/SPEC.md "Temporal reasoning, provenance and dependencies", add
-   memorymesh/temporal.py (valid_at, as_of, history, rechain; valid_to exclusive;
-   expiry computed at query time) and memorymesh/propagation.py (BFS over incoming
-   DEPENDS_ON, visited set, max depth 3, halve confidence, status needs_review).
-   Wire rechain into resolver rule 5, propagate into rule 8, and edge-moving into
-   rule 7. Add tests for each bullet in the spec's unit test list. Run pytest.
-   ```
-3. **Demo data and retrieval (00:45).**
-
-   ```text
-   Create data/build_demo_scenario.py that writes data/demo_events.json with the
-   10 events in docs/SPEC.md "Demo scenario", each with text and structured facts.
-   Build memorymesh/retrieval.py per the spec (fuzzy entity match with rapidfuzz,
-   keyword predicate map, staging/prod context, date parsing for YYYY-MM-DD and
-   "in <Month> <Year>", answer card dict with fact, history, disputes, needs_review
-   dependents, sources). Add scripts/run_demo.py that ingests the events into a
-   fresh graph and prints each decision, then the 6 demo questions with answers.
-   Assert the expected answers from the spec.
-   ```
-4. **Benchmark (08:00).**
-
-   ```text
-   Per docs/SPEC.md "Benchmark and test plan": data/build_benchmark.py generates 55
-   cases (11 categories x 5, random.seed(42)) using real versions and release dates
-   from data/raw/python.json and postgresql.json, event dates on or after release.
-   memorymesh/baselines.py: NaiveAppend and LastWriteWins with the same ingest/ask
-   interface as MemoryMesh. bench/run_benchmark.py scores all three, prints a
-   per-category table and writes bench/results.json. Runtime under 60 seconds.
-   ```
-5. **LLM extractor (09:15).**
-
-   ```text
-   Build memorymesh/extractor.py using the ollama Python package, model from env
-   MM_MODEL (default qwen2.5:3b), with the system prompt in docs/SPEC.md and a JSON
-   schema passed as format. Validate with pydantic; drop invalid facts with a
-   warning. Log prompt_eval_count, eval_count and wall-clock latency for every
-   call to logs/llm_usage.jsonl. If Ollama is unreachable, raise a clear error
-   the UI can show. Events with only "text" go through the extractor.
-   ```
-6. **UI (10:15).**
-
-   ```text
-   Build app.py in Streamlit with four tabs. Ingest: "Load demo" steps through
-   demo_events.json one event at a time with a decision card (decision, rule,
-   reason, affected and flagged facts); a text box for a new note with source kind
-   and date. Graph: pyvis graph in st.components.v1.html, colours current green,
-   historical grey, disputed red, needs_review orange, rejected hidden; an as-of
-   date picker. Ask: question box, as-of date, context; answer card with sources;
-   a column showing what LastWriteWins would answer. Benchmark: run button and the
-   per-category table plus a bar chart. Add a sidebar "Reset memory" button.
-   ```
-7. **README (12:45).**
-
-   ```text
-   Write README.md: one-paragraph pitch, setup steps, how to run demo, tests,
-   benchmark and app, architecture summary, the 8 rules table, benchmark results
-   copied from bench/results.json, token and latency numbers from
-   logs/llm_usage.jsonl, limitations, and the disclosure paragraph from the spec.
-   ```
-
-After each prompt, ask Claude Code to explain the code it wrote in five bullet points and save them to `docs/NOTES.md`; that file is your viva preparation.
-
 ## Risks and fallbacks
 
 The largest risk is running out of time, so every fallback below removes work rather than adding it.
 
 | Risk | Sign | Fallback |
 | --- | --- | --- |
-| Deadline earlier than 16:00 | Organisers' announcement | Keep block order; cut from the 09:15 block onwards |
 | Ollama too slow or out of memory | `ollama run` takes over 30 s | Use `llama3.2:1b`; else structured ingest only |
 | LLM returns bad facts | Pydantic drops them, wrong predicates | Demo uses the structured facts in `demo_events.json`; show text ingest on one simple sentence only |
 | Rule bugs in edge cases | Benchmark category below 100% | Fix the rule with a failing test first; never hand-edit results |
